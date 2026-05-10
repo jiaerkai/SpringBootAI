@@ -1,0 +1,48 @@
+package org.spring.boot.admin.ai.code.service.impl;
+
+import java.util.List;
+
+import org.spring.boot.admin.ai.code.dao.ChatMemoryDao;
+import org.spring.boot.admin.ai.code.entity.ChatMemoryEntity;
+import org.spring.boot.admin.ai.code.service.ChatMemoryService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+
+@Service
+@Transactional(rollbackFor = Exception.class)
+public class ChatMemoryServiceImpl implements ChatMemoryService{
+	
+	@Autowired
+	private ChatMemoryDao chatMemoryDao;
+	
+	/**
+	 * 根据用户id查询消息
+	 */
+	public List<ChatMemoryEntity> getChatMemoryByMemoryId(ChatMemoryEntity chatMemory) throws Exception{
+		return chatMemoryDao.getChatMemoryByMemoryId(chatMemory);
+	}
+	
+	/**
+	 * 根据用户id修改数据
+	 */
+	public void updateChatMemoryByMemoryId(ChatMemoryEntity chatMemory) {
+		chatMemoryDao.updateChatMemoryByMemoryId(chatMemory);
+	}
+	
+	/**
+	 * 根据用户id新增数据
+	 */
+	public void addChatMemoryByMemoryId(ChatMemoryEntity chatMemory) {
+		chatMemoryDao.addChatMemoryByMemoryId(chatMemory);
+	}
+	
+	/**
+	 * 根据用户id删除数据
+	 */
+	public void deleteChatMemoryByMemoryId(ChatMemoryEntity chatMemory) {
+		chatMemoryDao.deleteChatMemoryByMemoryId(chatMemory);
+	}
+
+}

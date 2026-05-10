@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.spring.boot.admin.ai.code.dao.ChatMemoryDao">
+
+	<!-- 根据用户id新增数据 -->
+	<insert id="addChatMemoryByMemoryId" parameterType="org.spring.boot.admin.ai.code.entity.ChatMemoryEntity" keyProperty="id" useGeneratedKeys="true">
+		insert into chatmemory(userid,message,type,createtime,updatetime) 
+		values 
+		(#{userid},#{message},#{type},#{createtime},#{updatetime})
+	</insert>
+	
+	<!-- 根据用户id修改数据 -->
+	<update id="updateChatMemoryByMemoryId" parameterType="org.spring.boot.admin.ai.code.entity.ChatMemoryEntity">
+		update chatmemory 
+		set 
+		userid=#{userid} , 
+		message=#{message} ,
+		updatetime=#{updatetime}
+		
+		where userid=#{userid}
+	</update>
+	
+	<!-- 根据用户id删除用户 -->
+    <delete id="deleteChatMemoryByMemoryId" parameterType="org.spring.boot.admin.ai.code.entity.ChatMemoryEntity">
+     	delete from chatmemory where userid=#{userid}
+    </delete>
+	
+	<!-- 根据用户id查询消息 -->
+	<select id="getChatMemoryByMemoryId" parameterType="org.spring.boot.admin.ai.code.entity.ChatMemoryEntity" resultType="org.spring.boot.admin.ai.code.entity.ChatMemoryEntity">
+		select 
+		id,userid,message,type,createtime,updatetime
+		from chatmemory
+		<where>
+			and userid=#{userid}
+		</where>
+	</select>
+	
+</mapper>

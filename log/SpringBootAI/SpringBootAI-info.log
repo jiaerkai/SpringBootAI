@@ -1,0 +1,62 @@
+2026-05-10 19:36:34.583 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarting:54 - Starting SpringBootAiApplication using Java 21.0.8 with PID 38888 (F:\project\server\SpringBootAI\target\classes started by admin in F:\project\server\SpringBootAI)
+2026-05-10 19:36:34.592 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStartupProfileInfo:652 - No active profile set, falling back to 1 default profile: "default"
+2026-05-10 19:36:35.878 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.initialize:114 - Tomcat initialized with port 8080 (http)
+2026-05-10 19:36:35.889 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-10 19:36:35.890 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Starting service [Tomcat]
+2026-05-10 19:36:35.891 [main] INFO  org.apache.catalina.core.StandardEngine.log:168 - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-05-10 19:36:35.935 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer.prepareWebApplicationContext:77 - Root WebApplicationContext: initialization completed in 1291 ms
+2026-05-10 19:36:36.530 [main] INFO  com.alibaba.druid.pool.DruidDataSource.init:865 - {dataSource-1} inited
+2026-05-10 19:36:37.213 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-10 19:36:37.228 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.start:240 - Tomcat started on port 8080 (http) with context path '/'
+2026-05-10 19:36:37.235 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarted:60 - Started SpringBootAiApplication in 3.114 seconds (process running for 3.757)
+2026-05-10 19:37:19.556 [http-nio-8080-exec-2] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/].log:168 - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-10 19:37:19.557 [http-nio-8080-exec-2] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:523 - Initializing Servlet 'dispatcherServlet'
+2026-05-10 19:37:19.559 [http-nio-8080-exec-2] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:545 - Completed initialization in 2 ms
+2026-05-10 19:38:18.260 [http-nio-8080-exec-4] INFO  org.spring.boot.admin.ai.code.tasktools.TaskTools.sendTaskBatch:29 - ===== 批量下发任务，总数：1 =====
+2026-05-10 19:38:18.261 [http-nio-8080-exec-4] INFO  org.spring.boot.admin.ai.code.tasktools.TaskTools.sendTaskBatch:32 - → 责任人：李四 | 任务：把文档发给李总 | 截止时间：明天
+2026-05-10 19:38:18.261 [http-nio-8080-exec-4] INFO  org.spring.boot.admin.ai.code.tasktools.TaskTools.sendTaskBatch:43 - taskList:[TaskInfo(synopsis=文档发送安排, name=李四, taskName=把文档发给李总, require=需确保文档准确无误地发送至李总, date=明天)]
+2026-05-10 19:38:21.945 [http-nio-8080-exec-4] INFO  org.spring.boot.admin.ai.code.api.APIController.send:48 - answer:### 会议纪要
+
+**会议主题**：文档发送安排
+**会议时间**：即时
+**参会人员**：张三（接收指令者/协调人），李四（执行人），李总（接收人）
+**会议概要**：
+会议主要明确了文档流转的具体安排。指定由李四负责将相关文档发送给李总，并要求在明天内完成该动作。张三作为指令接收方，需确保该任务被正确传达并执行。
+
+### 任务清单
+
+| 序号 | 责任人 | 任务描述 | 执行要求/备注 | 截止时间 |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | 李四 | 把文档发给李总 | 需确保文档准确无误地发送至李总 | 明天 |
+2026-05-10 22:49:04.415 [http-nio-8080-exec-10] INFO  org.spring.boot.admin.ai.code.tasktools.TaskTools.sendTaskBatch:29 - ===== 批量下发任务，总数：1 =====
+2026-05-10 22:49:04.416 [http-nio-8080-exec-10] INFO  org.spring.boot.admin.ai.code.tasktools.TaskTools.sendTaskBatch:32 - → 责任人：李四 | 任务：把文档发给李雷 | 截止时间：明天
+2026-05-10 22:49:04.416 [http-nio-8080-exec-10] INFO  org.spring.boot.admin.ai.code.tasktools.TaskTools.sendTaskBatch:43 - taskList:[TaskInfo(synopsis=文档发送安排, name=李四, taskName=把文档发给李雷, require=需确保文档准确无误地发送至李雷, date=明天)]
+2026-05-10 22:49:08.460 [http-nio-8080-exec-10] INFO  org.spring.boot.admin.ai.code.api.APIController.send:48 - answer:### 会议纪要
+
+**会议主题**：文档发送安排
+**会议时间**：即时
+**参会人员**：张强（接收指令者/协调人），李四（执行人），李雷（接收人）
+**会议概要**：
+会议主要明确了文档流转的具体安排。指定由李四负责将相关文档发送给李雷，并要求在明天内完成该动作。张强作为指令接收方，需确保该任务被正确传达并执行。
+
+### 任务清单
+
+| 序号 | 责任人 | 任务描述 | 执行要求/备注 | 截止时间 |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | 李四 | 把文档发给李雷 | 需确保文档准确无误地发送至李雷 | 明天 |
+2026-05-10 22:50:33.622 [http-nio-8080-exec-3] INFO  org.spring.boot.admin.ai.code.tasktools.TaskTools.sendTaskBatch:29 - ===== 批量下发任务，总数：1 =====
+2026-05-10 22:50:33.623 [http-nio-8080-exec-3] INFO  org.spring.boot.admin.ai.code.tasktools.TaskTools.sendTaskBatch:32 - → 责任人：李红 | 任务：把文档发给李勇 | 截止时间：明天
+2026-05-10 22:50:33.623 [http-nio-8080-exec-3] INFO  org.spring.boot.admin.ai.code.tasktools.TaskTools.sendTaskBatch:43 - taskList:[TaskInfo(synopsis=文档发送安排, name=李红, taskName=把文档发给李勇, require=需确保文档准确无误地发送至李勇, date=明天)]
+2026-05-10 22:50:37.813 [http-nio-8080-exec-3] INFO  org.spring.boot.admin.ai.code.api.APIController.send:48 - answer:### 会议纪要
+
+**会议主题**：文档发送安排
+**会议时间**：即时
+**参会人员**：张强（接收指令者/协调人），李红（执行人），李勇（接收人）
+**会议概要**：
+会议主要明确了文档流转的具体安排。指定由李红负责将相关文档发送给李勇，并要求在明天内完成该动作。张强作为指令接收方，需确保该任务被正确传达并执行。
+
+### 任务清单
+
+| 序号 | 责任人 | 任务描述 | 执行要求/备注 | 截止时间 |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | 李红 | 把文档发给李勇 | 需确保文档准确无误地发送至李勇 | 明天 |

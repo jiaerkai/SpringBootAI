@@ -1,0 +1,1 @@
+2026-05-10 19:36:35.280 [main] WARN  o.springframework.core.annotation.MergedAnnotation.log:64 - Failed to introspect meta-annotation @AutoConfigureAfter on class org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration: java.lang.TypeNotPresentException: Type org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration not present
