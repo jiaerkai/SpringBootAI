@@ -2,8 +2,8 @@ package org.spring.boot.admin.ai;
 
 import org.junit.jupiter.api.Test;
 import org.spring.boot.admin.ai.code.common.ModelType;
-import org.spring.boot.admin.ai.code.factory.LLMFactory;
-import org.spring.boot.admin.ai.code.factory.service.LLMService;
+import org.spring.boot.admin.ai.code.config.factory.LLMFactory;
+import org.spring.boot.admin.ai.code.config.factory.service.LLMService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 

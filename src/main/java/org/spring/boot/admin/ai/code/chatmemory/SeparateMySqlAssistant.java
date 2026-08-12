@@ -9,7 +9,7 @@ import dev.langchain4j.service.spring.AiServiceWiringMode;
 
 /**
  * 实现隔离的会话记忆
- * 
+ * 基于数据库
  * 作者：贾二凯
  */
 @AiService(wiringMode = AiServiceWiringMode.EXPLICIT, chatModel = "qwenChatModel",chatMemoryProvider = "chatMemoryMysqlProvider")

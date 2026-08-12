@@ -43,28 +43,33 @@
 			<scope>test</scope>
 		</dependency>
 		
-		<!--langchain4j相关-->
-		<dependency>
-		    <groupId>dev.langchain4j</groupId>
-		    <artifactId>langchain4j-open-ai-spring-boot4-starter</artifactId>
-		    <version>${langchain4j.servion}</version>
-		</dependency>
-		
-		<dependency>
-		    <groupId>dev.langchain4j</groupId>
-		    <artifactId>langchain4j-community-dashscope-spring-boot-starter</artifactId>
-		</dependency>
-		
+		<!--Spring Boot 4 自动配置与声明式 AI 服务支持,AIServices注解-->
 		<dependency>
 		    <groupId>dev.langchain4j</groupId>
 		    <artifactId>langchain4j-spring-boot4-starter</artifactId>
 		    <version>${langchain4j.servion}</version>
 		</dependency>
-		
+		<!--集成 OpenAI 官方模型服务-->
+		<dependency>
+		    <groupId>dev.langchain4j</groupId>
+		    <artifactId>langchain4j-open-ai-spring-boot4-starter</artifactId>
+		    <version>${langchain4j.servion}</version>
+		</dependency>
+		<!--集成阿里云通义千问模型服务-->
+		<dependency>
+		    <groupId>dev.langchain4j</groupId>
+		    <artifactId>langchain4j-community-dashscope-spring-boot-starter</artifactId>
+		</dependency>
+		<!--提供响应式 (Reactive) 流式处理能力-->
 		<dependency>
 		    <groupId>dev.langchain4j</groupId>
 		    <artifactId>langchain4j-reactor</artifactId>
 		    <version>${langchain4j.servion}</version>
+		</dependency>
+		<!--支持流式输出-->
+		<dependency>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-starter-webflux</artifactId>
 		</dependency>
 		
 		<!--mysql-->

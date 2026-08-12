@@ -14,7 +14,15 @@ public class ChatMemoryEntity {
 	/**
 	 * 用户主键
 	 */
-	private Integer userid;
+	private String username;
+	/**
+	 * 独立会话ID（单场对话唯一）
+	 */
+	private String chatsessionid;
+	/**
+	 * 复合主键 memoryid = username + "_" + chatSessionId（给LangChain4j使用）
+	 */
+	private String memoryid;
 	/**
 	 * 请求、响应消息内容
 	 */

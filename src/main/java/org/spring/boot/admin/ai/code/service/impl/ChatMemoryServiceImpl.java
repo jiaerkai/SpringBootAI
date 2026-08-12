@@ -18,28 +18,28 @@ public class ChatMemoryServiceImpl implements ChatMemoryService{
 	private ChatMemoryDao chatMemoryDao;
 	
 	/**
-	 * 根据用户id查询消息
+	 * 根据会话id查询消息
 	 */
 	public List<ChatMemoryEntity> getChatMemoryByMemoryId(ChatMemoryEntity chatMemory) throws Exception{
 		return chatMemoryDao.getChatMemoryByMemoryId(chatMemory);
 	}
 	
 	/**
-	 * 根据用户id修改数据
+	 * 根据会话id修改数据
 	 */
 	public void updateChatMemoryByMemoryId(ChatMemoryEntity chatMemory) {
 		chatMemoryDao.updateChatMemoryByMemoryId(chatMemory);
 	}
 	
 	/**
-	 * 根据用户id新增数据
+	 * 根据会话id新增数据
 	 */
 	public void addChatMemoryByMemoryId(ChatMemoryEntity chatMemory) {
 		chatMemoryDao.addChatMemoryByMemoryId(chatMemory);
 	}
 	
 	/**
-	 * 根据用户id删除数据
+	 * 根据会话id删除数据
 	 */
 	public void deleteChatMemoryByMemoryId(ChatMemoryEntity chatMemory) {
 		chatMemoryDao.deleteChatMemoryByMemoryId(chatMemory);

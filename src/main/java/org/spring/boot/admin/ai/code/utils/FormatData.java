@@ -22,8 +22,9 @@ public class FormatData {
 		JSONObject jsonObject=JSONObject.parseObject(message);
 		JSONArray contents=jsonObject.getJSONArray("contents");
 		JSONObject json=contents.getJSONObject(0);
-		JSONObject text=json.getJSONObject("text");
-		String content=text.getString("message");
+//		JSONObject text=json.getJSONObject("text");
+//		String content=text.getString("message");
+		String content=json.getString("text");
 		
 		JSONObject messageObj=new JSONObject();
 		messageObj.put("id", id);
