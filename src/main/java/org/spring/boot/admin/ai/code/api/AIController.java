@@ -3,6 +3,7 @@ package org.spring.boot.admin.ai.code.api;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -70,7 +71,7 @@ public class AIController {
 			
 			ChatSessionEntity chatSession=new ChatSessionEntity();
 			chatSession.setMemoryid(memoryid);
-			chatSession.setTitle("新会话");
+//			chatSession.setTitle("新会话");
 			chatSession.setDate(LocalDateTime.now());
 			chatSessionSerivice.addSession(chatSession);
 			return ResponseResult.SUCCESS("保存会话成功");
@@ -85,6 +86,12 @@ public class AIController {
 	public ResponseResult getChatSession(String data) {
 		try {
 			List<ChatSessionEntity> list=chatSessionSerivice.getSession();
+			for (ChatSessionEntity chatSessionEntity:list) {
+				String title=chatSessionEntity.getTitle();
+				if (ObjectUtils.isEmpty(title)) {
+					chatSessionEntity.setTitle("新会话");
+				}
+			}
 			return ResponseResult.SUCCESS("获取会话成功").setData(list);
 		} catch (Exception e) {
 			// TODO Auto-generated catch block

@@ -4,8 +4,6 @@ import org.spring.boot.admin.ai.code.aioutput.IntentionOutput;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.V;
-import dev.langchain4j.service.spring.AiService;
-import dev.langchain4j.service.spring.AiServiceWiringMode;
 
 /**
  * wiringMode = AiServiceWiringMode.EXPLICIT：EXPLICIT：手动指定每个依赖组件的 Bean 名称，精细控制，AUTOMATIC：让框架根据类型自动查找合适的 Bean
@@ -40,13 +38,6 @@ import dev.langchain4j.service.spring.AiServiceWiringMode;
  * 
  * 作者：贾二凯
  */
-//@AiService(
-//		wiringMode = AiServiceWiringMode.EXPLICIT,
-////		chatModel = "qwenChatModel",
-////		streamingChatModel = "qwenStreamingChatModel",
-//		chatModel = "openAiChatModel",
-//		streamingChatModel = "openAiStreamingChatModel"
-//		)
 @SystemMessage(fromResource = "/getIntention.txt")
 public interface AIAssistantIntentionOutput {
 	

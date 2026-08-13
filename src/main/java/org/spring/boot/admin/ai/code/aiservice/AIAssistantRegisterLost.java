@@ -39,15 +39,6 @@ import dev.langchain4j.service.V;
  * 
  * 作者：贾二凯
  */
-//@AiService(
-//		wiringMode = AiServiceWiringMode.EXPLICIT,
-////		chatModel = "qwenChatModel",
-////		streamingChatModel = "qwenStreamingChatModel",
-//		chatModel = "openAiChatModel",
-//		streamingChatModel = "openAiStreamingChatModel",
-//		chatMemoryProvider = "chatMemoryMysqlProvider"
-////		tools = "tools"
-//		)
 @SystemMessage(fromResource = "/registerlost.txt")
 public interface AIAssistantRegisterLost {
 	

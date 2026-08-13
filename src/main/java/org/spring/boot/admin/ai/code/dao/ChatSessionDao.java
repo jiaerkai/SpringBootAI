@@ -13,6 +13,11 @@ public interface ChatSessionDao {
 	 */
 	public void addSession(ChatSessionEntity chatSession)throws Exception;
 	
+	/**
+	 * 更新会话标题
+	 */
+	public void updateSessionTitle(ChatSessionEntity chatSession)throws Exception;
+	
 	
 	/**
 	 * 根据会话id获取会话详细

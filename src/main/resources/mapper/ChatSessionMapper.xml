@@ -10,6 +10,11 @@
 		(#{memoryid},#{title},#{date})
 	</insert>
 	
+	<!-- 更新会话标题 -->
+	<update id="updateSessionTitle" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity">
+		update chatsession set title=#{title} where id=#{id}
+	</update>
+	
 	<!-- 查询会话 -->
 	<select id="getSession" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity" resultType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity">
 		select 

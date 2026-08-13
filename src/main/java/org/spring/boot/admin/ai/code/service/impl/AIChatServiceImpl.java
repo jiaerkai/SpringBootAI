@@ -4,9 +4,13 @@ import java.util.List;
 
 import org.spring.boot.admin.ai.code.aioutput.IntentionOutput;
 import org.spring.boot.admin.ai.code.aioutput.LostRegisterOutPut;
+import org.spring.boot.admin.ai.code.aioutput.TitleOutput;
 import org.spring.boot.admin.ai.code.aiservice.AIAssistantChatCommon;
 import org.spring.boot.admin.ai.code.aiservice.AIAssistantIntentionOutput;
 import org.spring.boot.admin.ai.code.aiservice.AIAssistantRegisterLost;
+import org.spring.boot.admin.ai.code.aiservice.AIAssistantTitle;
+import org.spring.boot.admin.ai.code.config.ai.AiConfig;
+import org.spring.boot.admin.ai.code.config.memory.ChatMemoryConfig;
 import org.spring.boot.admin.ai.code.entity.ChatMemoryEntity;
 import org.spring.boot.admin.ai.code.entity.ChatSessionEntity;
 import org.spring.boot.admin.ai.code.entity.LostRegisterEntity;
@@ -16,41 +20,46 @@ import org.spring.boot.admin.ai.code.service.ChatSessionSerivice;
 import org.spring.boot.admin.ai.code.service.LostRegisterService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
 
 import com.alibaba.fastjson2.JSONObject;
 
+import dev.langchain4j.community.model.dashscope.QwenChatModel;
+import dev.langchain4j.community.model.dashscope.QwenStreamingChatModel;
 import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.data.message.ChatMessage;
 import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.StreamingChatModel;
+import dev.langchain4j.model.openai.OpenAiChatModel;
+import dev.langchain4j.model.openai.OpenAiStreamingChatModel;
+import dev.langchain4j.service.AiServices;
 import lombok.extern.slf4j.Slf4j;
 import reactor.core.publisher.Flux;
 
 @Slf4j
 @Service
 public class AIChatServiceImpl implements AIChatService{
-	/**
-	 * 意图识别
-	 */
-	@Autowired
-	private AIAssistantIntentionOutput aiAssistantIntentionOutput;
-	/**
-	 * 闲聊
-	 */
-	@Autowired
-	private AIAssistantChatCommon aiAssistantChatCommon;
-	/**
-	 * 失物登记，表单信息
-	 */
-	@Autowired
-	private AIAssistantRegisterLost aiAssistantRegisterLost;
+	
+    @Autowired
+    private QwenChatModel qwenChatModel;
+    @Autowired
+    private QwenStreamingChatModel qwenStreamingChatModel;
+    @Autowired
+    private OpenAiChatModel openAiChatModel;
+    @Autowired
+    private OpenAiStreamingChatModel openAiStreamingChatModel;
+    @Autowired
+    private ChatMemoryConfig chatMemoryConfig;
+    
     /**
      * 保存失物信息
      */
 	@Autowired
 	private LostRegisterService lostRegisterService;
 	/**
-	 * 保存会话
+	 * 会话
 	 */
 	@Autowired
 	private ChatSessionSerivice chatSessionSerivice;
@@ -66,6 +75,7 @@ public class AIChatServiceImpl implements AIChatService{
 	public Flux<String> chatStream(String data){
 		try {
 			JSONObject dataObj=JSONObject.parseObject(data);
+			String model=dataObj.getString("model");
 			String message=dataObj.getString("message");
 			Integer sessionid=dataObj.getInteger("sessionid");
 			
@@ -77,10 +87,11 @@ public class AIChatServiceImpl implements AIChatService{
 			//获取memoryId
 			String memoryid=chatSession.getMemoryid();
 			
-			String historyContext = buildHistoryContext(memoryid);
-			
 			//用户意图
-			IntentionOutput intentionOutput=intentionOutput(historyContext,message);
+			String historyContext = buildHistoryContext(memoryid);
+//			IntentionOutput intentionOutput=intentionOutput(historyContext,message);
+			AIAssistantIntentionOutput intentionAssistant = buildIntentionAssistant(model);
+			IntentionOutput intentionOutput = intentionAssistant.intentionOutput(historyContext, message);
 			log.info("意图为：{}",intentionOutput);
 			
 			/**
@@ -91,7 +102,9 @@ public class AIChatServiceImpl implements AIChatService{
 			switch (intentionOutput.getIntention()) {
 			case 1:
 				// 1、丢失信息登记：同步解析表单+入库，然后流式返回对话
-                LostRegisterOutPut lostRegisterOutPut = parseLostRegisterForm(memoryid,message);
+//                LostRegisterOutPut lostRegisterOutPut = parseLostRegisterForm(memoryid,message);
+                AIAssistantRegisterLost registerAssistant = buildRegisterLostAssistant(model);
+                LostRegisterOutPut lostRegisterOutPut = registerAssistant.registerLost(memoryid, message);
 				// 保存失物信息
 				saveLostRegister(lostRegisterOutPut);
 //                resultFlux = aiAssistantRegisterLostStream.registerLostStream(memoryid, message);
@@ -107,10 +120,23 @@ public class AIChatServiceImpl implements AIChatService{
 				break;
 			default:
 				//其他
-				resultFlux=aiAssistantChatCommon.commonChat(memoryid, message);
+//				resultFlux=aiAssistantChatCommon.commonChat(memoryid, message);
+				AIAssistantChatCommon chatCommon = buildChatCommonAssistant(model);
+				resultFlux = chatCommon.commonChat(memoryid, message);
 				break;
 			}
 			
+			//更新会话标题
+			if(!ObjectUtils.isEmpty(historyContext)) {
+				String title=chatSession.getTitle();
+				if (ObjectUtils.isEmpty(title)) {
+//					TitleOutput titleOutput=AIAssistantTitle(historyContext);
+					AIAssistantTitle titleAssistant = buildTitleAssistant(model);
+					TitleOutput titleOutput = titleAssistant.title(historyContext);
+					chatSession.setTitle(titleOutput.getTitle());
+					chatSessionSerivice.updateSessionTitle(chatSession);
+				}
+			}
 			
 			return resultFlux;
 		} catch (Exception e) {
@@ -119,6 +145,31 @@ public class AIChatServiceImpl implements AIChatService{
 			return null;
 		}
 	}
+	
+//	/**
+//	 * 意图识别
+//	 */
+//	private IntentionOutput intentionOutput(String historyContext,String message) {
+//		IntentionOutput intentionOutput=aiAssistantIntentionOutput.intentionOutput(historyContext,message);
+//		return intentionOutput;
+//	}
+//	
+//	
+//	/**
+//     * 同步解析失物登记表单结构（仅用来提取字段做入库）
+//     */
+//    private LostRegisterOutPut parseLostRegisterForm(String memoryid,String message) {
+//        return aiAssistantRegisterLost.registerLost(memoryid,message);
+//    }
+//    
+//    
+//	/**
+//	 * 主题总结
+//	 */
+//	private TitleOutput AIAssistantTitle(String historyContext) {
+//		TitleOutput titleOutput=aiAssistantTitle.title(historyContext);
+//		return titleOutput;
+//	}
 	
 	/**
      * 构建历史对话上下文（LangChain4j原生组件实现，无ChatMessageFormatter）
@@ -152,7 +203,7 @@ public class AIChatServiceImpl implements AIChatService{
 			    windowChatMemory.add(chatMessage);
 			}
 
-			// 获取截断后的消息列表，格式化对话文本
+			// 获取截断后的消息列表，格式化对话文本 
 			List<ChatMessage> finalMessageList = windowChatMemory.messages();
 			return formatChatMessageList(finalMessageList);
 		} catch (Exception e) {
@@ -211,21 +262,7 @@ public class AIChatServiceImpl implements AIChatService{
         return sb.toString();
     }
 	
-	/**
-	 * 意图识别
-	 */
-	private IntentionOutput intentionOutput(String historyContext,String message) {
-		IntentionOutput intentionOutput=aiAssistantIntentionOutput.intentionOutput(historyContext,message);
-		return intentionOutput;
-	}
 	
-	
-	/**
-     * 同步解析失物登记表单结构（仅用来提取字段做入库）
-     */
-    private LostRegisterOutPut parseLostRegisterForm(String memoryid,String message) {
-        return aiAssistantRegisterLost.registerLost(memoryid,message);
-    }
     
     /**
      * 失物登记入库逻辑拆分（精简异常处理）
@@ -248,5 +285,75 @@ public class AIChatServiceImpl implements AIChatService{
         } catch (Exception e) {
             log.error("失物登记数据库入库失败",e);
         }
+    }
+    
+    
+    /**
+     * 根据前端modelCode获取【同步模型】
+     * 1=通义千问  2=DeepSeek
+     */
+    private ChatModel getSyncChatModel(String modelCode) {
+        if ("1".equals(modelCode)) {
+            return qwenChatModel;
+        } else if ("2".equals(modelCode)) {
+            return openAiChatModel;
+        }
+        // 默认兜底 DeepSeek
+        return openAiChatModel;
+    }
+
+    /**
+     * 根据前端modelCode获取【流式模型】
+     */
+    private StreamingChatModel getStreamChatModel(String modelCode) {
+        if ("1".equals(modelCode)) {
+            return qwenStreamingChatModel;
+        } else if ("2".equals(modelCode)) {
+            return openAiStreamingChatModel;
+        }
+        return openAiStreamingChatModel;
+    }
+
+    // ==========动态构建各个AiService代理 ==========
+    /**
+     * 意图
+     */
+    private AIAssistantIntentionOutput buildIntentionAssistant(String modelCode) {
+        ChatModel model = getSyncChatModel(modelCode);
+        return AiServices.builder(AIAssistantIntentionOutput.class)
+                .chatModel(model)
+                .build();
+    }
+
+    /**
+     * 标题
+     */
+    private AIAssistantTitle buildTitleAssistant(String modelCode) {
+        ChatModel model = getSyncChatModel(modelCode);
+        return AiServices.builder(AIAssistantTitle.class)
+                .chatModel(model)
+                .build();
+    }
+
+    /**
+     * 失物登记
+     */
+    private AIAssistantRegisterLost buildRegisterLostAssistant(String modelCode) {
+        ChatModel model = getSyncChatModel(modelCode);
+        return AiServices.builder(AIAssistantRegisterLost.class)
+                .chatModel(model)
+                .chatMemoryProvider(chatMemoryConfig.chatMemoryMysqlProvider())
+                .build();
+    }
+
+    /**
+     * 闲聊
+     */
+    private AIAssistantChatCommon buildChatCommonAssistant(String modelCode) {
+        StreamingChatModel streamModel = getStreamChatModel(modelCode);
+        return AiServices.builder(AIAssistantChatCommon.class)
+                .streamingChatModel(streamModel)
+                .chatMemoryProvider(chatMemoryConfig.chatMemoryMysqlProvider())
+                .build();
     }
 }
