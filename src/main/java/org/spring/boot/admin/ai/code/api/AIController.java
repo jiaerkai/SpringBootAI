@@ -38,6 +38,9 @@ public class AIController {
 	@Autowired
 	private AIChatService aiChatService;
 	
+	/**
+	 * ai对话
+	 */
 	@GetMapping(value = "chat-stream",produces = MediaType.TEXT_PLAIN_VALUE+";charset=utf-8")
 	public Flux<String> chatStream(String data) {
 		try {
@@ -55,6 +58,9 @@ public class AIController {
 		}
 	}
 	
+	/**
+	 * 添加会话
+	 */
 	@PostMapping("addChatSession")
 	public ResponseResult addChatSession(String data) {
 		try {
@@ -82,14 +88,44 @@ public class AIController {
 		}
 	}
 	
+	/**
+	 * 删除会话
+	 */
+	@PostMapping("deleteChatSession")
+	public ResponseResult deleteChatSession(String data) {
+		try {
+			log.info("data:{}",data);
+			//判断数据是否为空
+			if (ObjectUtils.isEmpty(data)) {
+				return ResponseResult.FAILED("数据为空");
+			}
+			JSONObject jsonObject=JSONObject.parseObject(data);
+			Integer id=jsonObject.getInteger("id");
+			//根据会话id获取会话详细
+			ChatSessionEntity session=new ChatSessionEntity();
+			session.setId(id);
+			ChatSessionEntity chatSessionEntity=chatSessionSerivice.getSessionById(session);
+			
+			chatSessionSerivice.deleteSession(chatSessionEntity);
+			return ResponseResult.SUCCESS("删除会话成功");
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+			return ResponseResult.FAILED("删除会话失败");
+		}
+	}
+	
+	/**
+	 * 获取会话列表
+	 */
 	@PostMapping("getChatSession")
 	public ResponseResult getChatSession(String data) {
 		try {
 			List<ChatSessionEntity> list=chatSessionSerivice.getSession();
 			for (ChatSessionEntity chatSessionEntity:list) {
-				String title=chatSessionEntity.getTitle();
+				String title=chatSessionEntity.getLabel();
 				if (ObjectUtils.isEmpty(title)) {
-					chatSessionEntity.setTitle("新会话");
+					chatSessionEntity.setLabel("新会话");
 				}
 			}
 			return ResponseResult.SUCCESS("获取会话成功").setData(list);
@@ -100,7 +136,9 @@ public class AIController {
 		}
 	}
 	
-	
+	/**
+	 * 根据会话id获取消息列表
+	 */
 	@PostMapping("getChatSessionMessage")
 	public ResponseResult getChatSessionMessage(String data) {
 		try {

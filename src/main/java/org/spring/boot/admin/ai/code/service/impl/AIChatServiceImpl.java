@@ -128,12 +128,12 @@ public class AIChatServiceImpl implements AIChatService{
 			
 			//更新会话标题
 			if(!ObjectUtils.isEmpty(historyContext)) {
-				String title=chatSession.getTitle();
+				String title=chatSession.getLabel();
 				if (ObjectUtils.isEmpty(title)) {
 //					TitleOutput titleOutput=AIAssistantTitle(historyContext);
 					AIAssistantTitle titleAssistant = buildTitleAssistant(model);
 					TitleOutput titleOutput = titleAssistant.title(historyContext);
-					chatSession.setTitle(titleOutput.getTitle());
+					chatSession.setLabel(titleOutput.getTitle());
 					chatSessionSerivice.updateSessionTitle(chatSession);
 				}
 			}

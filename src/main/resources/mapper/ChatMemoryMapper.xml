@@ -23,7 +23,7 @@
 	
 	<!-- 根据会话id删除用户 -->
     <delete id="deleteChatMemoryByMemoryId" parameterType="org.spring.boot.admin.ai.code.entity.ChatMemoryEntity">
-     	delete from chatmemory where username=#{username}
+     	delete from chatmemory where memoryid=#{memoryid}
     </delete>
 	
 	<!-- 根据会话id查询消息 -->

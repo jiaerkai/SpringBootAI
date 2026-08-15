@@ -11,6 +11,11 @@ public interface ChatSessionSerivice {
 	public void addSession(ChatSessionEntity chatSession)throws Exception;
 	
 	/**
+	 * 删除会话
+	 */
+	public void deleteSession(ChatSessionEntity chatSession)throws Exception;
+	
+	/**
 	 * 更新会话标题
 	 */
 	public void updateSessionTitle(ChatSessionEntity chatSession)throws Exception;

@@ -4,17 +4,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
-import java.util.regex.Pattern;
-
 import org.spring.boot.admin.ai.code.entity.ChatMemoryEntity;
 import org.spring.boot.admin.ai.code.service.ChatMemoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
-
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
-
 import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.data.message.ChatMessage;
 import dev.langchain4j.data.message.ChatMessageDeserializer;
@@ -33,7 +29,6 @@ public class PersistentChatMemoryStore implements ChatMemoryStore{
 	@Autowired
 	private ChatMemoryService chatMemoryService;
 	// 正则匹配LangChain4j自动追加的结构化JSON格式说明前缀
-    private static final Pattern JSON_FORMAT_PATTERN = Pattern.compile("\\s*You must answer strictly in the following JSON format:[\\s\\S]*\\}", Pattern.MULTILINE);
 
 	@Override
 	public List<ChatMessage> getMessages(Object memoryId) {
@@ -97,7 +92,8 @@ public class PersistentChatMemoryStore implements ChatMemoryStore{
             if(lastMsg instanceof UserMessage userMsg){
                 // 用户消息：移除尾部自动拼接的JSON格式指令，只保留用户原话
                 String rawText = userMsg.singleText();
-                cleanContent = JSON_FORMAT_PATTERN.matcher(rawText).replaceAll("").trim();
+                cleanContent = extractUserText(rawText);
+//                cleanContent = JSON_FORMAT_PATTERN.matcher(rawText).replaceAll("").trim();
                 // 重新构造纯净UserMessage序列化入库（覆盖脏消息）
                 lastMsg = UserMessage.from(cleanContent);
             }else if(lastMsg instanceof AiMessage aiMsg){
@@ -141,6 +137,41 @@ public class PersistentChatMemoryStore implements ChatMemoryStore{
 		ChatMemoryEntity chatMemory=new ChatMemoryEntity();
 		chatMemory.setUsername(String.valueOf(memoryId));
 		chatMemoryService.deleteChatMemoryByMemoryId(chatMemory);
+	}
+	
+	
+	/**
+	 * 从用户消息中提取纯净文本
+	 * 支持两种格式：
+	 * 1. 标准 LangChain4j 序列化格式：{"contents":[{"text":"...","type":"TEXT"}],"type":"USER"}
+	 * 2. 前端富文本 JSON：{"html":"...","text":"忙什么呢","mention":[],...}
+	 */
+	private String extractUserText(String raw) {
+	    if (raw == null) return "";
+	    try {
+	        JSONObject json = JSON.parseObject(raw);
+	        // 优先取顶层 text 字段（前端富文本）
+	        if (json.containsKey("text")) {
+	            return json.getString("text");
+	        }
+	        // 否则尝试取 contents 数组中的第一个文本
+	        if (json.containsKey("contents")) {
+	            List<JSONObject> contents = json.getList("contents", JSONObject.class);
+	            if (contents != null && !contents.isEmpty()) {
+	                for (JSONObject content : contents) {
+	                    if ("TEXT".equalsIgnoreCase(content.getString("type"))) {
+	                        String text = content.getString("text");
+	                        if (text != null) return text;
+	                    }
+	                }
+	            }
+	        }
+	        // 兜底：如果上面都没匹配，直接返回原始字符串（可能只是普通文本）
+	        return raw;
+	    } catch (Exception e) {
+	        // 不是 JSON，直接返回原始内容
+	        return raw;
+	    }
 	}
 
 }

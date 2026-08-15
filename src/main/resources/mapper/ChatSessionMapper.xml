@@ -5,20 +5,20 @@
 
 	<!-- 新增会话 -->
 	<insert id="addSession" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity" keyProperty="id" useGeneratedKeys="true">
-		insert into chatsession(memoryid,title,date) 
+		insert into chatsession(memoryid,label,date) 
 		values 
-		(#{memoryid},#{title},#{date})
+		(#{memoryid},#{label},#{date})
 	</insert>
 	
 	<!-- 更新会话标题 -->
 	<update id="updateSessionTitle" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity">
-		update chatsession set title=#{title} where id=#{id}
+		update chatsession set label=#{label} where id=#{id}
 	</update>
 	
 	<!-- 查询会话 -->
 	<select id="getSession" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity" resultType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity">
 		select 
-		id,memoryid,title,date
+		id,memoryid,label,date
 		from chatsession
 		order by date desc 
 	</select>
@@ -26,11 +26,16 @@
 	<!-- 查询会话 -->
 	<select id="getSessionById" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity" resultType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity">
 		select 
-		id,memoryid,title,date
+		id,memoryid,label,date
 		from chatsession
 		<where>
 			and id=#{id}
 		</where>
 	</select>
+	
+	<!-- 删除会话 -->
+    <delete id="deleteSession" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity">
+     	delete from chatsession where id=#{id}
+    </delete>
 	
 </mapper>

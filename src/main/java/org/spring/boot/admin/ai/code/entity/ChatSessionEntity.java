@@ -23,7 +23,7 @@ public class ChatSessionEntity {
 	/**
 	 * 会话标题
 	 */
-	private String title;
+	private String label;
 	
 	/**
 	 * 创建时间

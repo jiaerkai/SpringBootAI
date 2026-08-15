@@ -2,7 +2,9 @@ package org.spring.boot.admin.ai.code.service.impl;
 
 import java.util.List;
 
+import org.spring.boot.admin.ai.code.dao.ChatMemoryDao;
 import org.spring.boot.admin.ai.code.dao.ChatSessionDao;
+import org.spring.boot.admin.ai.code.entity.ChatMemoryEntity;
 import org.spring.boot.admin.ai.code.entity.ChatSessionEntity;
 import org.spring.boot.admin.ai.code.service.ChatSessionSerivice;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,12 +16,26 @@ import org.springframework.transaction.annotation.Transactional;
 public class ChatSessionSeriviceImpl implements ChatSessionSerivice{
 	@Autowired
 	private ChatSessionDao chatSessionDao;
+	@Autowired
+	private ChatMemoryDao chatMemoryDao;
 
 	/**
 	 * 添加会话
 	 */
 	public void addSession(ChatSessionEntity chatSession)throws Exception{
 		chatSessionDao.addSession(chatSession);
+	}
+	
+	/**
+	 * 删除会话
+	 */
+	public void deleteSession(ChatSessionEntity chatSession)throws Exception{
+		//删除会话
+		chatSessionDao.deleteSession(chatSession);
+		//删除会话记忆
+		ChatMemoryEntity chatMemoryEntity=new ChatMemoryEntity();
+		chatMemoryEntity.setMemoryid(chatSession.getMemoryid());
+		chatMemoryDao.deleteChatMemoryByMemoryId(chatMemoryEntity);
 	}
 	
 	/**
