@@ -80,7 +80,7 @@ public class AIController {
 //			chatSession.setTitle("新会话");
 			chatSession.setDate(LocalDateTime.now());
 			chatSessionSerivice.addSession(chatSession);
-			return ResponseResult.SUCCESS("保存会话成功");
+			return ResponseResult.SUCCESS("保存会话成功").setData(chatSession);
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
