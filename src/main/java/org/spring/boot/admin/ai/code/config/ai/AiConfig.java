@@ -68,35 +68,6 @@ public class AiConfig {
                 .modelName(dashscopeModelName)
                 .build();
     }
-    
-    /**
-     * 通义千问
-     * 手动创建同步聊天模型的 Bean，并命名为 "qwenChatModel"
-     * 如果配置了url，则需要用下面方式
-     */
-//    @Bean(name = "qwenChatModel")
-//    public OpenAiChatModel qwenChatModel() {
-//        return OpenAiChatModel.builder()
-//                .apiKey(dashscopeApiKey)
-//                .baseUrl(dashscopeBaseUrl)
-//                .modelName(dashscopeModelName)
-//                .build();
-//    }
-
-    /**
-     * 手动创建流式聊天模型的 Bean，并命名为 "qwenStreamingChatModel"
-     * 如果配置了url，则需要用下面方式
-     */
-//    @Bean(name = "qwenStreamingChatModel")
-//    public OpenAiStreamingChatModel qwenStreamingChatModel() {
-//        return OpenAiStreamingChatModel.builder()
-//                .apiKey(dashscopeApiKey)
-//                .baseUrl(dashscopeStreamingBaseUrl)
-//                .modelName(dashscopeModelName)
-//                .build();
-//    }
-	
-    
 
     /**
      * deepseek
