@@ -116,6 +116,70 @@
 手机号：15555555555
 丢失物品：紫色腻子大衣（彪马品牌）
 
+<<<<<<< dev
 我们会尽力协助您寻找，如有进一步消息将及时联系您。)
 2026-08-17 23:26:11.439 [http-nio-8080-exec-6] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.saveLostRegister:232 - 失物登记解析结果:LostRegisterOutPut(output=已为您登记丢失物品信息：姓名贾二凯，电话15555555555，丢失物品为紫色彪马大衣。登记已完成。, username=贾二凯, phone=15555555555, lostname=大衣, losttype=紫色，彪马牌子, completed=true)
 2026-08-17 23:26:11.450 [http-nio-8080-exec-6] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.saveLostRegister:241 - 失物登记信息入库成功
+=======
+总的来说，如果你喜欢历史、人文和美食，西安是一个性价比极高且体验丰富的旅游目的地。你是计划去旅游，还是想了解其他方面（如生活、工作等）？)
+2026-08-15 04:09:48.889 [http-nio-8080-exec-10] INFO  org.spring.boot.admin.ai.code.api.AIController.addChatSession:67 - data:{"username":"admin","sessionid":1786738188881}
+2026-08-15 04:09:53.272 [http-nio-8080-exec-4] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":91}
+2026-08-15 04:10:00.141 [http-nio-8080-exec-6] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":90}
+2026-08-15 04:10:00.659 [http-nio-8080-exec-7] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":91}
+2026-08-15 04:10:10.825 [http-nio-8080-exec-8] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:47 - data:{"model":"1","message":"周杰伦多大了","username":"admin","sessionid":91}
+2026-08-15 04:10:12.664 [http-nio-8080-exec-8] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.chatStream:95 - 意图为：IntentionOutput(intention=4, output=周杰伦出生于1979年1月18日。截至2024年，他45岁（若当前日期已过1月18日）或44岁（若当前日期在1月18日之前）。)
+2026-08-15 04:10:19.401 [http-nio-8080-exec-2] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:47 - data:{"model":"1","message":"他老婆多大了","username":"admin","sessionid":91}
+2026-08-15 04:10:22.493 [http-nio-8080-exec-2] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.chatStream:95 - 意图为：IntentionOutput(intention=4, output=周杰伦的妻子是昆凌（Hannah Quinlivan）。她出生于 **1993年8月12日**。
+
+截至今天（2024年），她的年龄是：
+*   如果当前日期在 **2024年8月12日之前**，她是 **30岁**。
+*   如果当前日期在 **2024年8月12日及之后**，她是 **31岁**。
+
+因此，目前昆凌是 **30岁**（假设今天是2024年5月）。)
+2026-08-15 04:10:39.730 [http-nio-8080-exec-7] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":89}
+2026-08-15 04:10:40.231 [http-nio-8080-exec-8] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":90}
+2026-08-15 04:10:40.829 [http-nio-8080-exec-9] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":91}
+2026-08-15 04:10:53.015 [http-nio-8080-exec-1] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":90}
+2026-08-15 04:10:59.154 [http-nio-8080-exec-3] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":89}
+2026-08-15 04:10:59.862 [http-nio-8080-exec-4] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":90}
+2026-08-15 04:11:01.318 [http-nio-8080-exec-5] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":91}
+2026-08-15 04:11:01.920 [http-nio-8080-exec-6] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":90}
+2026-08-15 09:27:27.405 [http-nio-8080-exec-1] INFO  org.spring.boot.admin.ai.code.api.AIController.addChatSession:67 - data:{"username":"admin","sessionid":1786757247399}
+2026-08-15 09:27:31.958 [http-nio-8080-exec-5] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":91}
+2026-08-15 09:27:33.804 [http-nio-8080-exec-7] INFO  org.spring.boot.admin.ai.code.api.AIController.addChatSession:67 - data:{"username":"admin","sessionid":1786757253799}
+2026-08-15 09:27:36.790 [http-nio-8080-exec-10] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":92}
+2026-08-15 09:27:37.661 [http-nio-8080-exec-2] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":93}
+2026-08-15 09:27:38.337 [http-nio-8080-exec-3] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":92}
+2026-08-15 09:27:40.123 [http-nio-8080-exec-5] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":92}
+2026-08-15 09:27:42.185 [http-nio-8080-exec-8] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":93}
+2026-08-15 09:50:25.377 [http-nio-8080-exec-4] INFO  org.spring.boot.admin.ai.code.api.AIController.addChatSession:67 - data:{"username":"admin","sessionid":1786758625370}
+2026-08-15 09:50:26.375 [http-nio-8080-exec-6] INFO  org.spring.boot.admin.ai.code.api.AIController.addChatSession:67 - data:{"username":"admin","sessionid":1786758626371}
+2026-08-15 09:50:27.440 [http-nio-8080-exec-8] INFO  org.spring.boot.admin.ai.code.api.AIController.addChatSession:67 - data:{"username":"admin","sessionid":1786758627438}
+2026-08-15 09:50:31.857 [http-nio-8080-exec-1] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":94}
+2026-08-15 09:50:54.814 [http-nio-8080-exec-5] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":95}
+2026-08-15 09:51:59.723 [http-nio-8080-exec-8] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":95}
+2026-08-15 09:54:22.720 [http-nio-8080-exec-1] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":95}
+2026-08-15 09:54:35.725 [http-nio-8080-exec-3] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":95}
+2026-08-15 09:58:25.347 [http-nio-8080-exec-9] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":95}
+2026-08-15 09:59:07.907 [http-nio-8080-exec-1] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":95}
+2026-08-15 10:33:33.698 [http-nio-8080-exec-4] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":95}
+2026-08-15 10:33:57.641 [http-nio-8080-exec-6] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":95}
+2026-08-15 10:34:01.226 [http-nio-8080-exec-8] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":95}
+2026-08-15 10:34:10.011 [http-nio-8080-exec-10] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":95}
+2026-08-15 10:37:45.613 [http-nio-8080-exec-3] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":95}
+2026-08-15 10:38:27.889 [http-nio-8080-exec-7] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":96}
+2026-08-15 10:40:22.020 [http-nio-8080-exec-6] INFO  org.spring.boot.admin.ai.code.api.AIController.addChatSession:67 - data:{"username":"admin","sessionid":1786761622016}
+2026-08-15 10:40:24.717 [http-nio-8080-exec-10] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":97}
+2026-08-15 10:40:27.307 [http-nio-8080-exec-3] INFO  org.spring.boot.admin.ai.code.api.AIController.addChatSession:67 - data:{"username":"admin","sessionid":1786761627300}
+2026-08-15 10:40:27.951 [http-nio-8080-exec-6] INFO  org.spring.boot.admin.ai.code.api.AIController.addChatSession:67 - data:{"username":"admin","sessionid":1786761627946}
+2026-08-15 10:40:28.642 [http-nio-8080-exec-8] INFO  org.spring.boot.admin.ai.code.api.AIController.addChatSession:67 - data:{"username":"admin","sessionid":1786761628638}
+2026-08-15 10:40:29.978 [http-nio-8080-exec-1] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":99}
+2026-08-15 10:40:39.280 [http-nio-8080-exec-3] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":99}
+2026-08-15 10:40:42.872 [http-nio-8080-exec-6] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":98}
+2026-08-15 10:40:43.703 [http-nio-8080-exec-9] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":100}
+2026-08-15 10:40:47.337 [http-nio-8080-exec-1] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":100}
+2026-08-15 10:40:48.667 [http-nio-8080-exec-4] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":89}
+2026-08-15 10:40:51.867 [http-nio-8080-exec-6] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":90}
+2026-08-15 10:40:54.219 [http-nio-8080-exec-7] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":91}
+2026-08-15 10:41:55.730 [http-nio-8080-exec-10] INFO  org.spring.boot.admin.ai.code.api.AIController.deleteChatSession:97 - data:{"id":91}
+>>>>>>> 16c76ed 完善返回结果
