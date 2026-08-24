@@ -50,9 +50,10 @@ public class AiConfig {
      * 如果没有配置url，则需要用下面方式
      */
     @Bean(name = "qwenChatModel")
-    public QwenChatModel qwenChatModel() {
-        return QwenChatModel.builder()
+    public OpenAiChatModel qwenChatModel() {
+        return OpenAiChatModel.builder()
                 .apiKey(dashscopeApiKey)
+                .baseUrl(dashscopeBaseUrl)
                 .modelName(dashscopeModelName)
                 .build();
     }
@@ -62,12 +63,18 @@ public class AiConfig {
      * 如果没有配置url，则需要用下面方式
      */
     @Bean(name = "qwenStreamingChatModel")
-    public QwenStreamingChatModel qwenStreamingChatModel() {
-        return QwenStreamingChatModel.builder()
+    public OpenAiStreamingChatModel qwenStreamingChatModel() {
+        return OpenAiStreamingChatModel.builder()
                 .apiKey(dashscopeApiKey)
+                .baseUrl(dashscopeStreamingBaseUrl)
                 .modelName(dashscopeModelName)
                 .build();
     }
+<<<<<<< HEAD
+=======
+	
+    
+>>>>>>> refs/heads/dev
 
     /**
      * deepseek

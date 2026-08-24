@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 2026-08-17 01:59:42.502 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarting:54 - Starting SpringBootAiApplication using Java 21.0.8 with PID 46564 (F:\project\server\SpringBootAI\target\classes started by admin in F:\project\server\SpringBootAI)
 2026-08-17 01:59:42.511 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStartupProfileInfo:652 - No active profile set, falling back to 1 default profile: "default"
 2026-08-17 01:59:43.842 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.initialize:114 - Tomcat initialized with port 8080 (http)
@@ -58,7 +59,79 @@
 1. 衣服的颜色、款式或品牌？
 2. 大概是在什么时间、什么地点丢失的？
 3. 你最后见到它是什么时候？
+=======
+2026-08-24 00:06:03.918 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarting:54 - Starting SpringBootAiApplication using Java 21.0.8 with PID 28196 (F:\project\server\SpringBootAI\target\classes started by admin in F:\project\server\SpringBootAI)
+2026-08-24 00:06:03.925 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStartupProfileInfo:652 - No active profile set, falling back to 1 default profile: "default"
+2026-08-24 00:06:05.358 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.initialize:114 - Tomcat initialized with port 8080 (http)
+2026-08-24 00:06:05.369 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Initializing ProtocolHandler ["http-nio-8080"]
+2026-08-24 00:06:05.370 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Starting service [Tomcat]
+2026-08-24 00:06:05.371 [main] INFO  org.apache.catalina.core.StandardEngine.log:168 - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-08-24 00:06:05.412 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer.prepareWebApplicationContext:77 - Root WebApplicationContext: initialization completed in 1435 ms
+2026-08-24 00:06:05.895 [main] INFO  com.alibaba.druid.pool.DruidDataSource.init:865 - {dataSource-1} inited
+2026-08-24 00:06:07.542 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Starting ProtocolHandler ["http-nio-8080"]
+2026-08-24 00:06:07.584 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.start:240 - Tomcat started on port 8080 (http) with context path '/'
+2026-08-24 00:06:07.594 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarted:60 - Started SpringBootAiApplication in 4.127 seconds (process running for 4.491)
+2026-08-24 00:06:23.721 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/].log:168 - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-24 00:06:23.722 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:523 - Initializing Servlet 'dispatcherServlet'
+2026-08-24 00:06:23.724 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:545 - Completed initialization in 1 ms
+2026-08-24 00:06:25.059 [http-nio-8080-exec-4] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":266}
+2026-08-24 00:06:36.687 [http-nio-8080-exec-6] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":266}
+2026-08-24 00:06:37.535 [http-nio-8080-exec-7] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":266}
+2026-08-24 00:06:43.763 [http-nio-8080-exec-8] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:47 - data:{"model":"1","message":"我丢了一件衣服","username":"admin","sessionid":266}
+2026-08-24 00:06:46.239 [http-nio-8080-exec-8] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.chatStream:95 - 意图为：IntentionOutput(intention=1, output=很抱歉听到您丢失了衣服。为了帮您登记失物信息，请告诉我衣服的特征（如颜色、品牌、款式）以及大概丢失的时间和地点。)
+2026-08-24 00:06:48.397 [http-nio-8080-exec-8] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.saveLostRegister:274 - 失物登记解析结果:LostRegisterOutPut(output=为了帮您登记失物，请提供您的姓名、手机号以及丢失衣服的具体特征（如颜色、品牌、款式等）。, username=, phone=, lostname=衣服, losttype=, completed=false)
+2026-08-24 00:07:03.736 [http-nio-8080-exec-2] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":266}
+2026-08-24 00:07:04.755 [http-nio-8080-exec-3] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":266}
+2026-08-24 01:30:05.493 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarting:54 - Starting SpringBootAiApplication using Java 21.0.8 with PID 60328 (F:\project\server\SpringBootAI\target\classes started by admin in F:\project\server\SpringBootAI)
+2026-08-24 01:30:05.498 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStartupProfileInfo:652 - No active profile set, falling back to 1 default profile: "default"
+2026-08-24 01:30:06.707 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.initialize:114 - Tomcat initialized with port 8080 (http)
+2026-08-24 01:30:06.717 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Initializing ProtocolHandler ["http-nio-8080"]
+2026-08-24 01:30:06.718 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Starting service [Tomcat]
+2026-08-24 01:30:06.719 [main] INFO  org.apache.catalina.core.StandardEngine.log:168 - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-08-24 01:30:06.766 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer.prepareWebApplicationContext:77 - Root WebApplicationContext: initialization completed in 1198 ms
+2026-08-24 01:30:07.186 [main] INFO  com.alibaba.druid.pool.DruidDataSource.init:865 - {dataSource-1} inited
+2026-08-24 01:30:07.989 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Starting ProtocolHandler ["http-nio-8080"]
+2026-08-24 01:30:08.029 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.start:240 - Tomcat started on port 8080 (http) with context path '/'
+2026-08-24 01:30:08.038 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarted:60 - Started SpringBootAiApplication in 3.056 seconds (process running for 3.522)
+2026-08-24 01:30:33.133 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/].log:168 - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-24 01:30:33.134 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:523 - Initializing Servlet 'dispatcherServlet'
+2026-08-24 01:30:33.135 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:545 - Completed initialization in 1 ms
+2026-08-24 01:30:33.215 [http-nio-8080-exec-1] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:47 - data:{"model":"2","message":"我丢了一件衣服","username":"admin","sessionid":266}
+2026-08-24 01:34:50.717 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarting:54 - Starting SpringBootAiApplication using Java 21.0.8 with PID 63684 (F:\project\server\SpringBootAI\target\classes started by admin in F:\project\server\SpringBootAI)
+2026-08-24 01:34:50.720 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStartupProfileInfo:652 - No active profile set, falling back to 1 default profile: "default"
+2026-08-24 01:34:51.900 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.initialize:114 - Tomcat initialized with port 8080 (http)
+2026-08-24 01:34:51.908 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Initializing ProtocolHandler ["http-nio-8080"]
+2026-08-24 01:34:51.910 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Starting service [Tomcat]
+2026-08-24 01:34:51.910 [main] INFO  org.apache.catalina.core.StandardEngine.log:168 - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-08-24 01:34:51.943 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer.prepareWebApplicationContext:77 - Root WebApplicationContext: initialization completed in 1180 ms
+2026-08-24 01:34:52.332 [main] INFO  com.alibaba.druid.pool.DruidDataSource.init:865 - {dataSource-1} inited
+2026-08-24 01:34:53.102 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Starting ProtocolHandler ["http-nio-8080"]
+2026-08-24 01:34:53.124 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.start:240 - Tomcat started on port 8080 (http) with context path '/'
+2026-08-24 01:34:53.132 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarted:60 - Started SpringBootAiApplication in 2.814 seconds (process running for 3.193)
+2026-08-24 01:36:17.454 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/].log:168 - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-24 01:36:17.455 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:523 - Initializing Servlet 'dispatcherServlet'
+2026-08-24 01:36:17.456 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:545 - Completed initialization in 1 ms
+2026-08-24 01:36:17.534 [http-nio-8080-exec-4] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":266}
+2026-08-24 01:36:28.067 [http-nio-8080-exec-6] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:47 - data:{"model":"2","message":"我丢了一件衣服","username":"admin","sessionid":266}
+2026-08-24 01:55:48.418 [http-nio-8080-exec-7] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:47 - data:{"model":"1","message":"我丢了一件衣服","username":"admin","sessionid":266}
+2026-08-24 01:55:50.236 [http-nio-8080-exec-7] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.chatStream:95 - 意图为：IntentionOutput(intention=1, output=为了帮您登记失物，请提供您的姓名、手机号以及丢失衣服的具体特征（如颜色、品牌、款式等）。)
+2026-08-24 01:55:50.236 [http-nio-8080-exec-7] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.buildRegisterLostAssistant:342 - modelCode:1
+2026-08-24 01:55:52.052 [http-nio-8080-exec-7] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.saveLostRegister:274 - 失物登记解析结果:LostRegisterOutPut(output=为了帮您登记失物，请提供您的姓名、手机号以及丢失衣服的具体特征（如颜色、品牌、款式等）。, username=, phone=, lostname=衣服, losttype=, completed=false)
+2026-08-24 01:58:58.789 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarting:54 - Starting SpringBootAiApplication using Java 21.0.8 with PID 18252 (F:\project\server\SpringBootAI\target\classes started by admin in F:\project\server\SpringBootAI)
+2026-08-24 01:58:58.792 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStartupProfileInfo:652 - No active profile set, falling back to 1 default profile: "default"
+2026-08-24 01:58:59.979 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.initialize:114 - Tomcat initialized with port 8080 (http)
+2026-08-24 01:58:59.988 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Initializing ProtocolHandler ["http-nio-8080"]
+2026-08-24 01:58:59.988 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Starting service [Tomcat]
+2026-08-24 01:58:59.988 [main] INFO  org.apache.catalina.core.StandardEngine.log:168 - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-08-24 01:59:00.025 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer.prepareWebApplicationContext:77 - Root WebApplicationContext: initialization completed in 1188 ms
+2026-08-24 01:59:00.416 [main] INFO  com.alibaba.druid.pool.DruidDataSource.init:865 - {dataSource-1} inited
+2026-08-24 01:59:00.579 [main] INFO  com.alibaba.druid.pool.DruidDataSource.close:2083 - {dataSource-1} closing ...
+2026-08-24 01:59:00.587 [main] INFO  com.alibaba.druid.pool.DruidDataSource.close:2156 - {dataSource-1} closed
+2026-08-24 01:59:00.590 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Stopping service [Tomcat]
+2026-08-24 01:59:00.603 [main] INFO  o.s.b.a.logging.ConditionEvaluationReportLogger.logMessage:82 - 
+>>>>>>> refs/heads/dev
 
+<<<<<<< HEAD
 另外，建议你尽快联系丢失地点的失物招领处、物业或安保人员，并查看是否有监控录像。如果需要，我也可以帮你起草一份寻物启事。)
 2026-08-17 22:57:29.209 [http-nio-8080-exec-7] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.saveLostRegister:277 - 失物登记解析结果:LostRegisterOutPut(output=收到，已为您登记丢失物品信息。请问您还记得衣服的具体特征（如颜色、品牌）以及大概在哪里丢失的吗？, username=, phone=, lostname=衣服, losttype=, completed=false)
 2026-08-17 22:57:59.930 [http-nio-8080-exec-2] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:47 - data:{"model":"1","message":"呢子大衣","username":"admin","sessionid":254}
@@ -69,7 +142,23 @@
 - 姓名：贾二凯
 - 电话：15111111111
 - 物品：呢子大衣
+=======
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-08-24 01:59:36.893 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarting:54 - Starting SpringBootAiApplication using Java 21.0.8 with PID 38096 (F:\project\server\SpringBootAI\target\classes started by admin in F:\project\server\SpringBootAI)
+2026-08-24 01:59:36.896 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStartupProfileInfo:652 - No active profile set, falling back to 1 default profile: "default"
+2026-08-24 01:59:37.998 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.initialize:114 - Tomcat initialized with port 8080 (http)
+2026-08-24 01:59:38.006 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Initializing ProtocolHandler ["http-nio-8080"]
+2026-08-24 01:59:38.007 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Starting service [Tomcat]
+2026-08-24 01:59:38.007 [main] INFO  org.apache.catalina.core.StandardEngine.log:168 - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-08-24 01:59:38.042 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer.prepareWebApplicationContext:77 - Root WebApplicationContext: initialization completed in 1099 ms
+2026-08-24 01:59:38.434 [main] INFO  com.alibaba.druid.pool.DruidDataSource.init:865 - {dataSource-1} inited
+2026-08-24 01:59:38.595 [main] INFO  com.alibaba.druid.pool.DruidDataSource.close:2083 - {dataSource-1} closing ...
+2026-08-24 01:59:38.603 [main] INFO  com.alibaba.druid.pool.DruidDataSource.close:2156 - {dataSource-1} closed
+2026-08-24 01:59:38.606 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Stopping service [Tomcat]
+2026-08-24 01:59:38.617 [main] INFO  o.s.b.a.logging.ConditionEvaluationReportLogger.logMessage:82 - 
+>>>>>>> refs/heads/dev
 
+<<<<<<< HEAD
 为了完善失物招领信息，请问您还记得这件呢子大衣的具体特征吗？例如颜色、品牌、长短款或者是否有明显的磨损/配饰等？另外，大概是在什么时间、什么地点丢失的呢？)
 2026-08-17 22:58:23.430 [http-nio-8080-exec-5] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.saveLostRegister:277 - 失物登记解析结果:LostRegisterOutPut(output=已收到您的姓名和手机号。目前登记信息如下：姓名-贾二凯，电话-15111111111，物品-呢子大衣。由于您尚未提供衣服的具体特征（如颜色、品牌、新旧程度等），登记尚未完成。请补充这些细节以便我们更好地帮您寻找。, username=贾二凯, phone=15111111111, lostname=呢子大衣, losttype=, completed=false)
 2026-08-17 22:58:57.381 [http-nio-8080-exec-7] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:47 - data:{"model":"1","message":"黑色的彪马呢子大衣","username":"admin","sessionid":254}
@@ -107,7 +196,45 @@
 1. 衣服的颜色、款式或品牌？
 2. 大概是什么时候、在什么地方发现不见的？
 3. 最后见到它是在哪里？
+=======
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-08-24 02:01:13.257 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarting:54 - Starting SpringBootAiApplication using Java 21.0.8 with PID 32716 (F:\project\server\SpringBootAI\target\classes started by admin in F:\project\server\SpringBootAI)
+2026-08-24 02:01:13.261 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStartupProfileInfo:652 - No active profile set, falling back to 1 default profile: "default"
+2026-08-24 02:01:14.455 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.initialize:114 - Tomcat initialized with port 8080 (http)
+2026-08-24 02:01:14.464 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Initializing ProtocolHandler ["http-nio-8080"]
+2026-08-24 02:01:14.466 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Starting service [Tomcat]
+2026-08-24 02:01:14.466 [main] INFO  org.apache.catalina.core.StandardEngine.log:168 - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-08-24 02:01:14.508 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer.prepareWebApplicationContext:77 - Root WebApplicationContext: initialization completed in 1204 ms
+2026-08-24 02:01:14.949 [main] INFO  com.alibaba.druid.pool.DruidDataSource.init:865 - {dataSource-1} inited
+2026-08-24 02:01:15.764 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Starting ProtocolHandler ["http-nio-8080"]
+2026-08-24 02:01:15.789 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.start:240 - Tomcat started on port 8080 (http) with context path '/'
+2026-08-24 02:01:15.797 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarted:60 - Started SpringBootAiApplication in 2.946 seconds (process running for 3.322)
+2026-08-24 02:01:50.789 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarting:54 - Starting SpringBootAiApplication using Java 21.0.8 with PID 57864 (F:\project\server\SpringBootAI\target\classes started by admin in F:\project\server\SpringBootAI)
+2026-08-24 02:01:50.792 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStartupProfileInfo:652 - No active profile set, falling back to 1 default profile: "default"
+2026-08-24 02:01:51.977 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.initialize:114 - Tomcat initialized with port 8080 (http)
+2026-08-24 02:01:51.986 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Initializing ProtocolHandler ["http-nio-8080"]
+2026-08-24 02:01:51.987 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Starting service [Tomcat]
+2026-08-24 02:01:51.987 [main] INFO  org.apache.catalina.core.StandardEngine.log:168 - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-08-24 02:01:52.023 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer.prepareWebApplicationContext:77 - Root WebApplicationContext: initialization completed in 1185 ms
+2026-08-24 02:01:52.463 [main] INFO  com.alibaba.druid.pool.DruidDataSource.init:865 - {dataSource-1} inited
+2026-08-24 02:01:53.275 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Starting ProtocolHandler ["http-nio-8080"]
+2026-08-24 02:01:53.297 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.start:240 - Tomcat started on port 8080 (http) with context path '/'
+2026-08-24 02:01:53.307 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarted:60 - Started SpringBootAiApplication in 2.922 seconds (process running for 3.301)
+2026-08-24 02:02:02.659 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/].log:168 - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-24 02:02:02.660 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:523 - Initializing Servlet 'dispatcherServlet'
+2026-08-24 02:02:02.662 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:545 - Completed initialization in 2 ms
+2026-08-24 02:02:02.732 [http-nio-8080-exec-2] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":266}
+2026-08-24 02:02:04.792 [http-nio-8080-exec-3] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:47 - data:{"model":"1","message":"我丢了一件衣服","username":"admin","sessionid":266}
+2026-08-24 02:02:11.387 [http-nio-8080-exec-3] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.chatStream:95 - 意图为：IntentionOutput(intention=1, output=好的，已为您记录丢失衣物信息，请您提供衣物的详细描述，包括颜色、品牌、款式以及最后出现的时间和地点，以便我们更好地协助您寻找。)
+2026-08-24 02:02:11.388 [http-nio-8080-exec-3] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.buildRegisterLostAssistant:342 - modelCode:1
+2026-08-24 02:02:18.817 [http-nio-8080-exec-3] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.saveLostRegister:274 - 失物登记解析结果:LostRegisterOutPut(output=您好，已收到您的失物登记请求。为了尽快帮您找回衣服，请提供以下信息：
+1. 您的姓名
+2. 联系电话
+3. 丢失衣服的特征（如颜色、款式、品牌、是否有明显标识等）
+4. 丢失的具体时间和地点
+>>>>>>> refs/heads/dev
 
+<<<<<<< HEAD
 提供这些信息有助于缩小搜索范围。另外，建议你回忆一下最近的行程，或者联系可能去过的场所（如餐厅、交通工具失物招领处等）。)
 2026-08-17 23:25:35.176 [http-nio-8080-exec-3] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.saveLostRegister:232 - 失物登记解析结果:LostRegisterOutPut(output=很抱歉听到您丢了衣服。为了帮您登记，请告诉我您的姓名、手机号，以及这件衣服的具体特征（如颜色、品牌、款式等）。, username=, phone=, lostname=衣服, losttype=, completed=false)
 2026-08-17 23:26:07.011 [http-nio-8080-exec-6] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:46 - data:{"model":"1","message":"贾二凯，15555555555，是一件紫色的腻子大衣，彪马牌子","username":"admin","sessionid":257}
@@ -115,7 +242,100 @@
 姓名：贾二凯
 手机号：15555555555
 丢失物品：紫色腻子大衣（彪马品牌）
+=======
+请补充以上信息，以便我们为您做好登记并提供进一步帮助。, username=, phone=, lostname=衣服, losttype=, completed=false)
+2026-08-24 02:04:24.460 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarting:54 - Starting SpringBootAiApplication using Java 21.0.8 with PID 62964 (F:\project\server\SpringBootAI\target\classes started by admin in F:\project\server\SpringBootAI)
+2026-08-24 02:04:24.463 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStartupProfileInfo:652 - No active profile set, falling back to 1 default profile: "default"
+2026-08-24 02:04:25.592 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.initialize:114 - Tomcat initialized with port 8080 (http)
+2026-08-24 02:04:25.602 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Initializing ProtocolHandler ["http-nio-8080"]
+2026-08-24 02:04:25.603 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Starting service [Tomcat]
+2026-08-24 02:04:25.604 [main] INFO  org.apache.catalina.core.StandardEngine.log:168 - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-08-24 02:04:25.644 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer.prepareWebApplicationContext:77 - Root WebApplicationContext: initialization completed in 1134 ms
+2026-08-24 02:04:26.118 [main] INFO  com.alibaba.druid.pool.DruidDataSource.init:865 - {dataSource-1} inited
+2026-08-24 02:04:27.434 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Starting ProtocolHandler ["http-nio-8080"]
+2026-08-24 02:04:27.481 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.start:240 - Tomcat started on port 8080 (http) with context path '/'
+2026-08-24 02:04:27.492 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarted:60 - Started SpringBootAiApplication in 3.451 seconds (process running for 3.83)
+2026-08-24 02:04:48.779 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/].log:168 - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-24 02:04:48.779 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:523 - Initializing Servlet 'dispatcherServlet'
+2026-08-24 02:04:48.781 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:545 - Completed initialization in 2 ms
+2026-08-24 02:04:48.843 [http-nio-8080-exec-1] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:47 - data:{"model":"1","message":"我丢了一件衣服\n","username":"admin","sessionid":266}
+2026-08-24 02:13:09.614 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarting:54 - Starting SpringBootAiApplication using Java 21.0.8 with PID 30372 (F:\project\server\SpringBootAI\target\classes started by admin in F:\project\server\SpringBootAI)
+2026-08-24 02:13:09.617 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStartupProfileInfo:652 - No active profile set, falling back to 1 default profile: "default"
+2026-08-24 02:13:10.732 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.initialize:114 - Tomcat initialized with port 8080 (http)
+2026-08-24 02:13:10.740 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Initializing ProtocolHandler ["http-nio-8080"]
+2026-08-24 02:13:10.741 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Starting service [Tomcat]
+2026-08-24 02:13:10.741 [main] INFO  org.apache.catalina.core.StandardEngine.log:168 - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-08-24 02:13:10.777 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer.prepareWebApplicationContext:77 - Root WebApplicationContext: initialization completed in 1116 ms
+2026-08-24 02:13:11.171 [main] INFO  com.alibaba.druid.pool.DruidDataSource.init:865 - {dataSource-1} inited
+2026-08-24 02:13:11.881 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Starting ProtocolHandler ["http-nio-8080"]
+2026-08-24 02:13:11.903 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.start:240 - Tomcat started on port 8080 (http) with context path '/'
+2026-08-24 02:13:11.908 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarted:60 - Started SpringBootAiApplication in 2.699 seconds (process running for 3.072)
+2026-08-24 02:13:25.035 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/].log:168 - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-24 02:13:25.035 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:523 - Initializing Servlet 'dispatcherServlet'
+2026-08-24 02:13:25.038 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:545 - Completed initialization in 2 ms
+2026-08-24 02:13:25.114 [http-nio-8080-exec-1] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":266}
+2026-08-24 02:13:27.403 [http-nio-8080-exec-2] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:47 - data:{"model":"1","message":"我丢了一件衣服\n","username":"admin","sessionid":266}
+2026-08-24 12:03:18.728 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarting:54 - Starting SpringBootAiApplication using Java 21.0.8 with PID 64636 (F:\project\server\SpringBootAI\target\classes started by admin in F:\project\server\SpringBootAI)
+2026-08-24 12:03:18.732 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStartupProfileInfo:652 - No active profile set, falling back to 1 default profile: "default"
+2026-08-24 12:03:20.026 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.initialize:114 - Tomcat initialized with port 8080 (http)
+2026-08-24 12:03:20.037 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Initializing ProtocolHandler ["http-nio-8080"]
+2026-08-24 12:03:20.039 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Starting service [Tomcat]
+2026-08-24 12:03:20.039 [main] INFO  org.apache.catalina.core.StandardEngine.log:168 - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-08-24 12:03:20.086 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer.prepareWebApplicationContext:77 - Root WebApplicationContext: initialization completed in 1305 ms
+2026-08-24 12:03:20.606 [main] INFO  com.alibaba.druid.pool.DruidDataSource.init:865 - {dataSource-1} inited
+2026-08-24 12:03:21.573 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Starting ProtocolHandler ["http-nio-8080"]
+2026-08-24 12:03:21.606 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.start:240 - Tomcat started on port 8080 (http) with context path '/'
+2026-08-24 12:03:21.617 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarted:60 - Started SpringBootAiApplication in 3.338 seconds (process running for 3.835)
+2026-08-24 12:03:54.712 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/].log:168 - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-24 12:03:54.713 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:523 - Initializing Servlet 'dispatcherServlet'
+2026-08-24 12:03:54.715 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:545 - Completed initialization in 2 ms
+2026-08-24 12:03:56.303 [http-nio-8080-exec-4] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":266}
+2026-08-24 12:04:02.074 [http-nio-8080-exec-5] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:47 - data:{"model":"1","message":"我丢了一件衣服","username":"admin","sessionid":266}
+2026-08-24 12:04:05.148 [http-nio-8080-exec-5] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.chatStream:83 - 意图为：IntentionOutput(intention=1, output=很抱歉听到您丢了衣服。为了帮您登记丢失信息，请提供以下 details：
+1. 衣服的描述（颜色、品牌、款式等）
+2. 最后看到衣服的时间和地点
+3. 您的联系方式
+>>>>>>> refs/heads/dev
 
+<<<<<<< HEAD
 我们会尽力协助您寻找，如有进一步消息将及时联系您。)
 2026-08-17 23:26:11.439 [http-nio-8080-exec-6] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.saveLostRegister:232 - 失物登记解析结果:LostRegisterOutPut(output=已为您登记丢失物品信息：姓名贾二凯，电话15555555555，丢失物品为紫色彪马大衣。登记已完成。, username=贾二凯, phone=15555555555, lostname=大衣, losttype=紫色，彪马牌子, completed=true)
 2026-08-17 23:26:11.450 [http-nio-8080-exec-6] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.saveLostRegister:241 - 失物登记信息入库成功
+=======
+我会尽快协助您处理。)
+2026-08-24 12:04:07.090 [http-nio-8080-exec-5] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.saveLostRegister:236 - 失物登记解析结果:LostRegisterOutPut(output=您好，为了帮您登记失物招领，请提供您的姓名、手机号以及丢失衣服的具体特征（如颜色、品牌、款式等）。, username=, phone=, lostname=衣服, losttype=, completed=false)
+2026-08-24 14:17:06.033 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarting:54 - Starting SpringBootAiApplication using Java 21.0.8 with PID 40936 (F:\project\server\SpringBootAI\target\classes started by admin in F:\project\server\SpringBootAI)
+2026-08-24 14:17:06.036 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStartupProfileInfo:652 - No active profile set, falling back to 1 default profile: "default"
+2026-08-24 14:17:07.266 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.initialize:114 - Tomcat initialized with port 8080 (http)
+2026-08-24 14:17:07.277 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Initializing ProtocolHandler ["http-nio-8080"]
+2026-08-24 14:17:07.278 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Starting service [Tomcat]
+2026-08-24 14:17:07.278 [main] INFO  org.apache.catalina.core.StandardEngine.log:168 - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-08-24 14:17:07.322 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer.prepareWebApplicationContext:77 - Root WebApplicationContext: initialization completed in 1238 ms
+2026-08-24 14:17:07.770 [main] INFO  com.alibaba.druid.pool.DruidDataSource.init:865 - {dataSource-1} inited
+2026-08-24 14:17:08.384 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Starting ProtocolHandler ["http-nio-8080"]
+2026-08-24 14:17:08.406 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.start:240 - Tomcat started on port 8080 (http) with context path '/'
+2026-08-24 14:17:08.414 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarted:60 - Started SpringBootAiApplication in 2.807 seconds (process running for 3.261)
+2026-08-24 14:17:17.371 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/].log:168 - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-24 14:17:17.372 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:523 - Initializing Servlet 'dispatcherServlet'
+2026-08-24 14:17:17.374 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:545 - Completed initialization in 2 ms
+2026-08-24 14:17:17.461 [http-nio-8080-exec-1] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":266}
+2026-08-24 14:17:21.296 [http-nio-8080-exec-2] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:47 - data:{"model":"1","message":"我丢了一件衣服","username":"admin","sessionid":266}
+2026-08-24 14:18:21.368 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarting:54 - Starting SpringBootAiApplication using Java 21.0.8 with PID 54968 (F:\project\server\SpringBootAI\target\classes started by admin in F:\project\server\SpringBootAI)
+2026-08-24 14:18:21.372 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStartupProfileInfo:652 - No active profile set, falling back to 1 default profile: "default"
+2026-08-24 14:18:22.529 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.initialize:114 - Tomcat initialized with port 8080 (http)
+2026-08-24 14:18:22.538 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Initializing ProtocolHandler ["http-nio-8080"]
+2026-08-24 14:18:22.539 [main] INFO  org.apache.catalina.core.StandardService.log:168 - Starting service [Tomcat]
+2026-08-24 14:18:22.539 [main] INFO  org.apache.catalina.core.StandardEngine.log:168 - Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-08-24 14:18:22.581 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer.prepareWebApplicationContext:77 - Root WebApplicationContext: initialization completed in 1168 ms
+2026-08-24 14:18:23.013 [main] INFO  com.alibaba.druid.pool.DruidDataSource.init:865 - {dataSource-1} inited
+2026-08-24 14:18:23.643 [main] INFO  org.apache.coyote.http11.Http11NioProtocol.log:168 - Starting ProtocolHandler ["http-nio-8080"]
+2026-08-24 14:18:23.669 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer.start:240 - Tomcat started on port 8080 (http) with context path '/'
+2026-08-24 14:18:23.677 [main] INFO  org.spring.boot.admin.ai.SpringBootAiApplication.logStarted:60 - Started SpringBootAiApplication in 2.742 seconds (process running for 3.12)
+2026-08-24 14:18:30.060 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/].log:168 - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-24 14:18:30.061 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:523 - Initializing Servlet 'dispatcherServlet'
+2026-08-24 14:18:30.062 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet.initServletBean:545 - Completed initialization in 1 ms
+2026-08-24 14:18:30.124 [http-nio-8080-exec-2] INFO  org.spring.boot.admin.ai.code.api.AIController.getChatSessionMessage:145 - data:{"username":"admin","sessionid":266}
+2026-08-24 14:18:33.659 [http-nio-8080-exec-3] INFO  org.spring.boot.admin.ai.code.api.AIController.chatStream:47 - data:{"model":"1","message":"我丢了一件衣服","username":"admin","sessionid":266}
+2026-08-24 14:18:39.170 [http-nio-8080-exec-3] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.chatStream:83 - 意图为：IntentionOutput(intention=1, output=已为您登记衣物丢失信息。请提供以下详情以便跟进：①衣物特征（颜色/品牌/款式） ②最后出现地点及时间 ③联系方式。我们将通过广播/监控协助查找，24小时内反馈进展。)
+2026-08-24 14:18:43.990 [http-nio-8080-exec-3] INFO  o.s.b.admin.ai.code.service.impl.AIChatServiceImpl.saveLostRegister:236 - 失物登记解析结果:LostRegisterOutPut(output=已为您登记丢失衣物信息。请补充物品特征（如颜色/品牌/款式）及联系方式，以便后续跟进。, username=, phone=, lostname=衣服, losttype=, completed=false)
+>>>>>>> refs/heads/dev

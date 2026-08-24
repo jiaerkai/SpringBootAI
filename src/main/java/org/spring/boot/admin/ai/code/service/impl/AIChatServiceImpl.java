@@ -1,7 +1,6 @@
 package org.spring.boot.admin.ai.code.service.impl;
 
 import java.util.List;
-
 import org.spring.boot.admin.ai.code.aioutput.IntentionOutput;
 import org.spring.boot.admin.ai.code.aioutput.LostRegisterOutPut;
 import org.spring.boot.admin.ai.code.aioutput.TitleOutput;
@@ -25,17 +24,32 @@ import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.data.message.ChatMessage;
 import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
+<<<<<<< HEAD
+=======
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.StreamingChatModel;
+>>>>>>> refs/heads/dev
 import lombok.extern.slf4j.Slf4j;
 import reactor.core.publisher.Flux;
 
 @Slf4j
 @Service
 public class AIChatServiceImpl implements AIChatService{
+<<<<<<< HEAD
 	/**
 	 * AI助手代理工厂：根据modelCode动态获取对应大模型的AiService代理 缓存代理对象，避免每次请求重复创建
 	 */
+=======
+	
+    
+    
+>>>>>>> refs/heads/dev
     @Autowired
     private AiAssistantFactory aiAssistantFactory;
+<<<<<<< HEAD
+=======
+    
+>>>>>>> refs/heads/dev
     /**
      * 保存失物信息
      */
@@ -70,10 +84,18 @@ public class AIChatServiceImpl implements AIChatService{
 			//获取memoryId
 			String memoryid=chatSession.getMemoryid();
 			
+			//模型
+			ChatModel chatModel=aiAssistantFactory.getSyncChatModel(model);
+			StreamingChatModel streamModel = aiAssistantFactory.getStreamChatModel(model);
 			//用户意图
 			String historyContext = buildHistoryContext(memoryid);
+<<<<<<< HEAD
 //			IntentionOutput intentionOutput=intentionOutput(historyContext,message);
 			AIAssistantIntentionOutput intentionAssistant = aiAssistantFactory.getIntentionAssistant(model);
+=======
+			
+			AIAssistantIntentionOutput intentionAssistant = aiAssistantFactory.buildIntentionAssistant(chatModel);
+>>>>>>> refs/heads/dev
 			IntentionOutput intentionOutput = intentionAssistant.intentionOutput(historyContext, message);
 			log.info("意图为：{}",intentionOutput);
 			
@@ -85,8 +107,12 @@ public class AIChatServiceImpl implements AIChatService{
 			switch (intentionOutput.getIntention()) {
 			case 1:
 				// 1、丢失信息登记：同步解析表单+入库，然后流式返回对话
+<<<<<<< HEAD
 //                LostRegisterOutPut lostRegisterOutPut = parseLostRegisterForm(memoryid,message);
                 AIAssistantRegisterLost registerAssistant = aiAssistantFactory.getRegisterLostAssistant(model);
+=======
+                AIAssistantRegisterLost registerAssistant = aiAssistantFactory.buildRegisterLostAssistant(chatModel);
+>>>>>>> refs/heads/dev
                 LostRegisterOutPut lostRegisterOutPut = registerAssistant.registerLost(memoryid, message);
 				// 保存失物信息
 				saveLostRegister(lostRegisterOutPut);
@@ -104,7 +130,11 @@ public class AIChatServiceImpl implements AIChatService{
 			default:
 				//其他
 //				resultFlux=aiAssistantChatCommon.commonChat(memoryid, message);
+<<<<<<< HEAD
 				AIAssistantChatCommon chatCommon = aiAssistantFactory.getChatCommonAssistant(model);
+=======
+				AIAssistantChatCommon chatCommon = aiAssistantFactory.buildChatCommonAssistant(streamModel);
+>>>>>>> refs/heads/dev
 				resultFlux = chatCommon.commonChat(memoryid, message);
 				break;
 			}
@@ -114,7 +144,11 @@ public class AIChatServiceImpl implements AIChatService{
 				String title=chatSession.getLabel();
 				if (ObjectUtils.isEmpty(title)) {
 //					TitleOutput titleOutput=AIAssistantTitle(historyContext);
+<<<<<<< HEAD
 					AIAssistantTitle titleAssistant = aiAssistantFactory.getTitleAssistant(model);
+=======
+					AIAssistantTitle titleAssistant = aiAssistantFactory.buildTitleAssistant(chatModel);
+>>>>>>> refs/heads/dev
 					TitleOutput titleOutput = titleAssistant.title(historyContext);
 					chatSession.setLabel(titleOutput.getTitle());
 					chatSessionSerivice.updateSessionTitle(chatSession);
@@ -244,4 +278,8 @@ public class AIChatServiceImpl implements AIChatService{
             log.error("失物登记数据库入库失败",e);
         }
     }
+<<<<<<< HEAD
+=======
+    
+>>>>>>> refs/heads/dev
 }
