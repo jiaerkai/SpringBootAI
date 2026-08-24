@@ -70,11 +70,6 @@ public class AiConfig {
                 .modelName(dashscopeModelName)
                 .build();
     }
-<<<<<<< HEAD
-=======
-	
-    
->>>>>>> refs/heads/dev
 
     /**
      * deepseek
