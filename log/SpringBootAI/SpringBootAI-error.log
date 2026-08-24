@@ -1,4 +1,4 @@
-2026-08-12 17:49:58.433 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+2026-08-24 01:59:00.620 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
 
 ***************************
 APPLICATION FAILED TO START
@@ -6,7 +6,7 @@ APPLICATION FAILED TO START
 
 Description:
 
-Field aiAssistantRegisterLostStream in org.spring.boot.admin.ai.code.service.impl.AIChatServiceImpl required a bean of type 'org.spring.boot.admin.ai.code.aiservice.AIAssistantRegisterLostStream' that could not be found.
+Field qwenChatModel in org.spring.boot.admin.ai.code.service.impl.AIChatServiceImpl required a bean of type 'dev.langchain4j.community.model.dashscope.QwenChatModel' that could not be found.
 
 The injection point has the following annotations:
 	- @org.springframework.beans.factory.annotation.Autowired(required=true)
@@ -14,9 +14,9 @@ The injection point has the following annotations:
 
 Action:
 
-Consider defining a bean of type 'org.spring.boot.admin.ai.code.aiservice.AIAssistantRegisterLostStream' in your configuration.
+Consider defining a bean of type 'dev.langchain4j.community.model.dashscope.QwenChatModel' in your configuration.
 
-2026-08-12 17:50:35.962 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+2026-08-24 01:59:38.636 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
 
 ***************************
 APPLICATION FAILED TO START
@@ -24,7 +24,7 @@ APPLICATION FAILED TO START
 
 Description:
 
-Field aiAssistantRegisterLostStream in org.spring.boot.admin.ai.code.service.impl.AIChatServiceImpl required a bean of type 'org.spring.boot.admin.ai.code.aiservice.AIAssistantRegisterLostStream' that could not be found.
+Field qwenChatModel in org.spring.boot.admin.ai.code.service.impl.AIChatServiceImpl required a bean of type 'dev.langchain4j.community.model.dashscope.QwenChatModel' that could not be found.
 
 The injection point has the following annotations:
 	- @org.springframework.beans.factory.annotation.Autowired(required=true)
@@ -32,5 +32,5 @@ The injection point has the following annotations:
 
 Action:
 
-Consider defining a bean of type 'org.spring.boot.admin.ai.code.aiservice.AIAssistantRegisterLostStream' in your configuration.
+Consider defining a bean of type 'dev.langchain4j.community.model.dashscope.QwenChatModel' in your configuration.
 
