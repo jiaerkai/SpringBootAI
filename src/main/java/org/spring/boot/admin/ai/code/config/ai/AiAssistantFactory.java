@@ -6,6 +6,7 @@ import org.spring.boot.admin.ai.code.aiservice.AIAssistantRegisterLost;
 import org.spring.boot.admin.ai.code.aiservice.AIAssistantTitle;
 import org.spring.boot.admin.ai.code.config.memory.ChatMemoryConfig;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import dev.langchain4j.community.model.dashscope.QwenChatModel;
@@ -20,12 +21,16 @@ import dev.langchain4j.service.AiServices;
 public class AiAssistantFactory {
 
 	@Autowired
-    private QwenChatModel qwenChatModel;
+	@Qualifier("qwenChatModel")
+    private OpenAiChatModel qwenChatModel;
     @Autowired
-    private QwenStreamingChatModel qwenStreamingChatModel;
+    @Qualifier("qwenStreamingChatModel")
+    private OpenAiStreamingChatModel qwenStreamingChatModel;
     @Autowired
+    @Qualifier("openAiChatModel")
     private OpenAiChatModel openAiChatModel;
     @Autowired
+    @Qualifier("openAiStreamingChatModel")
     private OpenAiStreamingChatModel openAiStreamingChatModel;
 	@Autowired
     private ChatMemoryConfig chatMemoryConfig;
