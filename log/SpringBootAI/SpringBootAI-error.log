@@ -1,4 +1,4 @@
-2026-08-24 01:59:00.620 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+2026-08-26 00:19:38.322 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
 
 ***************************
 APPLICATION FAILED TO START
@@ -6,7 +6,7 @@ APPLICATION FAILED TO START
 
 Description:
 
-Field qwenChatModel in org.spring.boot.admin.ai.code.service.impl.AIChatServiceImpl required a bean of type 'dev.langchain4j.community.model.dashscope.QwenChatModel' that could not be found.
+Field qwenChatModel in org.spring.boot.admin.ai.code.config.ai.AiAssistantFactory required a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' that could not be found.
 
 The injection point has the following annotations:
 	- @org.springframework.beans.factory.annotation.Autowired(required=true)
@@ -14,9 +14,9 @@ The injection point has the following annotations:
 
 Action:
 
-Consider defining a bean of type 'dev.langchain4j.community.model.dashscope.QwenChatModel' in your configuration.
+Consider defining a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' in your configuration.
 
-2026-08-24 01:59:38.636 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+2026-08-26 00:20:12.923 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
 
 ***************************
 APPLICATION FAILED TO START
@@ -24,7 +24,7 @@ APPLICATION FAILED TO START
 
 Description:
 
-Field qwenChatModel in org.spring.boot.admin.ai.code.service.impl.AIChatServiceImpl required a bean of type 'dev.langchain4j.community.model.dashscope.QwenChatModel' that could not be found.
+Field qwenChatModel in org.spring.boot.admin.ai.code.config.ai.AiAssistantFactory required a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' that could not be found.
 
 The injection point has the following annotations:
 	- @org.springframework.beans.factory.annotation.Autowired(required=true)
@@ -32,5 +32,220 @@ The injection point has the following annotations:
 
 Action:
 
-Consider defining a bean of type 'dev.langchain4j.community.model.dashscope.QwenChatModel' in your configuration.
+Consider defining a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' in your configuration.
+
+2026-08-26 00:21:07.899 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Field qwenChatModel in org.spring.boot.admin.ai.code.config.ai.AiModelProvider required a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' that could not be found.
+
+The injection point has the following annotations:
+	- @org.springframework.beans.factory.annotation.Autowired(required=true)
+	- @org.springframework.beans.factory.annotation.Qualifier("qwenChatModel")
+
+
+Action:
+
+Consider defining a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' in your configuration.
+
+2026-08-26 00:40:29.053 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Field openAiChatModel in org.spring.boot.admin.ai.code.config.ai.AiModelProvider required a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' that could not be found.
+
+The injection point has the following annotations:
+	- @org.springframework.beans.factory.annotation.Autowired(required=true)
+	- @org.springframework.beans.factory.annotation.Qualifier("openAiChatModel")
+
+The following candidates were found but could not be injected:
+	- User-defined bean method 'qwenChatModel' in 'AiConfig'
+
+
+Action:
+
+Consider revisiting the entries above or defining a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' in your configuration.
+
+2026-08-26 00:49:57.071 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Field openAiChatModel in org.spring.boot.admin.ai.code.config.ai.AiModelProvider required a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' that could not be found.
+
+The injection point has the following annotations:
+	- @org.springframework.beans.factory.annotation.Autowired(required=true)
+	- @org.springframework.beans.factory.annotation.Qualifier("openAiChatModel")
+
+The following candidates were found but could not be injected:
+	- User-defined bean method 'qwenChatModel' in 'AiConfig'
+
+
+Action:
+
+Consider revisiting the entries above or defining a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' in your configuration.
+
+2026-08-26 01:12:43.321 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Field openAiChatModel in org.spring.boot.admin.ai.code.config.factory.service.impl.QWenLLMServiceImpl required a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' that could not be found.
+
+The injection point has the following annotations:
+	- @org.springframework.beans.factory.annotation.Autowired(required=true)
+
+
+Action:
+
+Consider defining a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' in your configuration.
+
+2026-08-26 01:17:03.726 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Field openAiChatModel in org.spring.boot.admin.ai.code.config.factory.service.impl.QWenLLMServiceImpl required a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' that could not be found.
+
+The injection point has the following annotations:
+	- @org.springframework.beans.factory.annotation.Autowired(required=true)
+
+
+Action:
+
+Consider defining a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' in your configuration.
+
+2026-08-26 01:23:41.984 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Field openAiChatModel in org.spring.boot.admin.ai.code.config.factory.service.impl.QWenLLMServiceImpl required a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' that could not be found.
+
+The injection point has the following annotations:
+	- @org.springframework.beans.factory.annotation.Autowired(required=true)
+
+
+Action:
+
+Consider defining a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' in your configuration.
+
+2026-08-26 01:24:05.710 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Field openAiChatModel in org.spring.boot.admin.ai.code.config.factory.service.impl.QWenLLMServiceImpl required a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' that could not be found.
+
+The injection point has the following annotations:
+	- @org.springframework.beans.factory.annotation.Autowired(required=true)
+
+
+Action:
+
+Consider defining a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' in your configuration.
+
+2026-08-26 01:27:30.361 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Field openAiChatModel in org.spring.boot.admin.ai.code.config.factory.service.impl.QWenLLMServiceImpl required a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' that could not be found.
+
+The injection point has the following annotations:
+	- @org.springframework.beans.factory.annotation.Autowired(required=true)
+
+
+Action:
+
+Consider defining a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' in your configuration.
+
+2026-08-26 01:32:01.735 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Field openAiChatModel in org.spring.boot.admin.ai.code.config.factory.service.impl.QWenLLMServiceImpl required a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' that could not be found.
+
+The injection point has the following annotations:
+	- @org.springframework.beans.factory.annotation.Autowired(required=true)
+
+
+Action:
+
+Consider defining a bean of type 'dev.langchain4j.model.openai.OpenAiChatModel' in your configuration.
+
+2026-08-26 10:23:33.694 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+A component required a bean named 'qwenChatModel' that could not be found.
+
+
+Action:
+
+Consider defining a bean named 'qwenChatModel' in your configuration.
+
+2026-08-26 10:31:49.801 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+A component required a bean named 'qwenChatModel' that could not be found.
+
+
+Action:
+
+Consider defining a bean named 'qwenChatModel' in your configuration.
+
+2026-08-27 12:16:18.583 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter.report:40 - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
 

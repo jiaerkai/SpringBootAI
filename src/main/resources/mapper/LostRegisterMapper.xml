@@ -5,9 +5,9 @@
 
 	<!-- 保存 -->
 	<insert id="add" parameterType="org.spring.boot.admin.ai.code.entity.LostRegisterEntity" keyProperty="id" useGeneratedKeys="true">
-		insert into lostregister(username,phone,lostname,losttype) 
+		insert into lostregister(username,phone,lostname,losttype,time) 
 		values 
-		(#{username},#{phone},#{lostname},#{losttype})
+		(#{username},#{phone},#{lostname},#{losttype},#{time})
 	</insert>
 	
 </mapper>

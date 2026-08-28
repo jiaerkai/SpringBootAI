@@ -10,6 +10,6 @@ public interface LLMService {
 	/**
 	 * 接口方法
 	 */
-	public String chat(String prompt);
+//	public String chat(String prompt);
 
 }

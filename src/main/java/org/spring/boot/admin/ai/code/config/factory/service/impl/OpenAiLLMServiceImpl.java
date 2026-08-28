@@ -13,24 +13,24 @@ import dev.langchain4j.model.openai.OpenAiChatModel;
  */
 @Service
 public class OpenAiLLMServiceImpl implements LLMService{
-	@Autowired
-	private OpenAiChatModel openAiChatModel;
-	
-	/**
-	 * 默认
-	 */
-	public String chat(String prompt) {
-		String answer=openAiChatModel.chat(prompt); 
-		return answer;
-	}
-	
-	// 动态调用：允许调用方指定 URL、模型、apiKey
-    public String chat(String prompt, String apiKey,String baseUrl, String modelName) {
-        OpenAiChatModel model = OpenAiChatModel.builder()
-            .apiKey(apiKey)
-            .baseUrl(baseUrl)
-            .modelName(modelName)
-            .build();
-        return model.chat(prompt);
-    }
+//	@Autowired
+//	private OpenAiChatModel openAiChatModel;
+//	
+//	/**
+//	 * 默认
+//	 */
+//	public String chat(String prompt) {
+//		String answer=openAiChatModel.chat(prompt); 
+//		return answer;
+//	}
+//	
+//	// 动态调用：允许调用方指定 URL、模型、apiKey
+//    public String chat(String prompt, String apiKey,String baseUrl, String modelName) {
+//        OpenAiChatModel model = OpenAiChatModel.builder()
+//            .apiKey(apiKey)
+//            .baseUrl(baseUrl)
+//            .modelName(modelName)
+//            .build();
+//        return model.chat(prompt);
+//    }
 }

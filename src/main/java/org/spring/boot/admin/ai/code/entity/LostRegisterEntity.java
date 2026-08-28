@@ -1,4 +1,6 @@
 package org.spring.boot.admin.ai.code.entity;
+import java.time.LocalDateTime;
+
 import lombok.Data;
 
 @Data
@@ -23,5 +25,9 @@ public class LostRegisterEntity {
 	 * 失物特征
 	 */
 	private String losttype;
+	/**
+	 * 添加时间
+	 */
+	private LocalDateTime time;
 	
 }

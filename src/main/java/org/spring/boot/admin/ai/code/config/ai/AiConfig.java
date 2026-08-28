@@ -1,13 +1,16 @@
 package org.spring.boot.admin.ai.code.config.ai;
 
+import java.util.Set;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import dev.langchain4j.community.model.dashscope.QwenChatModel;
-import dev.langchain4j.community.model.dashscope.QwenStreamingChatModel;
-import dev.langchain4j.model.openai.OpenAiChatModel;
-import dev.langchain4j.model.openai.OpenAiStreamingChatModel;
+import dev.langchain4j.model.chat.Capability;
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.StreamingChatModel;
+import dev.langchain4j.model.openaiofficial.OpenAiOfficialChatModel;
+import dev.langchain4j.model.openaiofficial.OpenAiOfficialStreamingChatModel;
 
 /**
  * 大模型bean手动配置
@@ -49,12 +52,14 @@ public class AiConfig {
      * 手动创建同步聊天模型的 Bean，并命名为 "qwenChatModel"
      * 如果没有配置url，则需要用下面方式
      */
-    @Bean(name = "qwenChatModel")
-    public OpenAiChatModel qwenChatModel() {
-        return OpenAiChatModel.builder()
+    @Bean(name = "qwen")
+    public ChatModel qwenChatModel() {
+        return OpenAiOfficialChatModel.builder()
                 .apiKey(dashscopeApiKey)
                 .baseUrl(dashscopeBaseUrl)
                 .modelName(dashscopeModelName)
+                .temperature(0.7)
+                .supportedCapabilities(Set.of(Capability.RESPONSE_FORMAT_JSON_SCHEMA))
                 .build();
     }
 
@@ -62,22 +67,23 @@ public class AiConfig {
      * 手动创建流式聊天模型的 Bean，并命名为 "qwenStreamingChatModel"
      * 如果没有配置url，则需要用下面方式
      */
-    @Bean(name = "qwenStreamingChatModel")
-    public OpenAiStreamingChatModel qwenStreamingChatModel() {
-        return OpenAiStreamingChatModel.builder()
+    @Bean(name = "qwenStreaming")
+    public StreamingChatModel qwenStreamingChatModel() {
+        return OpenAiOfficialStreamingChatModel.builder()
                 .apiKey(dashscopeApiKey)
                 .baseUrl(dashscopeStreamingBaseUrl)
                 .modelName(dashscopeModelName)
+                .temperature(0.7)
                 .build();
     }
-
+    
     /**
-     * deepseek
-     * 手动创建同步聊天模型的 Bean，并命名为 "openAiChatModel"
+     * deepseek 同步模型：使用 open‑ai‑official 官方SDK
+     * Bean名称保持 openAiChatModel，兼容原有调用
      */
-    @Bean(name = "openAiChatModel")
-    public OpenAiChatModel openAiChatModel() {
-        return OpenAiChatModel.builder()
+    @Bean(name = "deepseek")
+    public ChatModel openAiChatModel() {
+        return OpenAiOfficialChatModel.builder()
                 .apiKey(deepseekApiKey)
                 .baseUrl(deepseekBaseUrl)
                 .modelName(deepseekModelName)
@@ -86,16 +92,17 @@ public class AiConfig {
     }
 
     /**
-     * deepseek
-     * 手动创建流式聊天模型的 Bean，并命名为 "openAiStreamingChatModel"
+     * deepseek 流式模型：使用 open‑ai‑official 官方SDK
+     * Bean名称保持 openAiStreamingChatModel
      */
-    @Bean(name = "openAiStreamingChatModel")
-    public OpenAiStreamingChatModel openAiStreamingChatModel() {
-        return OpenAiStreamingChatModel.builder()
+    @Bean(name = "deepseekStreaming")
+    public StreamingChatModel openAiStreamingChatModel() {
+        return OpenAiOfficialStreamingChatModel.builder()
                 .apiKey(deepseekStreamingApiKey)
                 .baseUrl(deepseekStreamingBaseUrl)
                 .modelName(deepseekStreamingModelName)
                 .temperature(0.7)
+                .strictTools(true)
                 .build();
     }
 }

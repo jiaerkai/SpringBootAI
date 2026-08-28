@@ -1,5 +1,6 @@
 package org.spring.boot.admin.ai.code.service.impl;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import org.spring.boot.admin.ai.code.aioutput.IntentionOutput;
 import org.spring.boot.admin.ai.code.aioutput.LostRegisterOutPut;
@@ -9,6 +10,7 @@ import org.spring.boot.admin.ai.code.aiservice.AIAssistantIntentionOutput;
 import org.spring.boot.admin.ai.code.aiservice.AIAssistantRegisterLost;
 import org.spring.boot.admin.ai.code.aiservice.AIAssistantTitle;
 import org.spring.boot.admin.ai.code.config.ai.AiAssistantFactory;
+import org.spring.boot.admin.ai.code.config.ai.AiModelProvider;
 import org.spring.boot.admin.ai.code.entity.ChatMemoryEntity;
 import org.spring.boot.admin.ai.code.entity.ChatSessionEntity;
 import org.spring.boot.admin.ai.code.entity.LostRegisterEntity;
@@ -52,6 +54,11 @@ public class AIChatServiceImpl implements AIChatService{
 	 */
 	@Autowired
 	private ChatMemoryService chatMemoryService;
+	/**
+	 * 获取模型
+	 */
+	@Autowired
+	private AiModelProvider aiModelProvider;
 
 	/**
 	 * 调用大模型会话
@@ -72,8 +79,8 @@ public class AIChatServiceImpl implements AIChatService{
 			String memoryid=chatSession.getMemoryid();
 			
 			//模型
-			ChatModel chatModel=aiAssistantFactory.getSyncChatModel(model);
-			StreamingChatModel streamModel = aiAssistantFactory.getStreamChatModel(model);
+			ChatModel chatModel=aiModelProvider.getSyncChatModel(model);
+			StreamingChatModel streamModel = aiModelProvider.getStreamChatModel(model);
 			//用户意图
 			String historyContext = buildHistoryContext(memoryid);
 			
@@ -240,6 +247,7 @@ public class AIChatServiceImpl implements AIChatService{
                 lostRegisterEntity.setPhone(lostRegisterOutPut.getPhone());
                 lostRegisterEntity.setLostname(lostRegisterOutPut.getLostname());
                 lostRegisterEntity.setLosttype(lostRegisterOutPut.getLosttype());
+                lostRegisterEntity.setTime(LocalDateTime.now());
                 lostRegisterService.add(lostRegisterEntity);
                 log.info("失物登记信息入库成功");
             }

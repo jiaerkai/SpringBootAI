@@ -72,6 +72,13 @@
 		    <artifactId>spring-boot-starter-webflux</artifactId>
 		</dependency>
 		
+		<!--openai-sdk-->
+		<dependency>
+		    <groupId>dev.langchain4j</groupId>
+		    <artifactId>langchain4j-open-ai-official</artifactId>
+		    <version>1.19.0-beta29</version>
+		</dependency>
+		
 		<!--mysql-->
 		<dependency>
 			<groupId>com.mysql</groupId>
