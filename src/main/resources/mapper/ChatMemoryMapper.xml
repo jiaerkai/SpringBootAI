@@ -34,6 +34,7 @@
 		<where>
 			and memoryid=#{memoryid}
 		</where>
+		order by createtime asc
 	</select>
 	
 </mapper>

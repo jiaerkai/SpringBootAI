@@ -32,24 +32,43 @@ public class AiModelProvider {
      * 1=通义千问  2=DeepSeek
      */
     public ChatModel getSyncChatModel(String modelCode) {
-        if ("1".equals(modelCode)) {
-            return qwenChatModel;
-        } else if ("2".equals(modelCode)) {
-            return deepseekChatModel;
-        }
-        // 默认兜底 DeepSeek
-        return deepseekChatModel;
+    	
+    	//根据modelCode获取模型枚举类型
+    	AiModelType aiModelType=AiModelType.fromCode(modelCode);
+    	ChatModel model;
+    	switch (aiModelType) {
+		case QWEN:
+			model=qwenChatModel;
+			break;
+		case DEEPSEEK:
+			model=deepseekChatModel;
+			break;
+		default:
+			model=qwenChatModel;
+			break;
+		}
+    	return model;
     }
 
     /**
      * 根据前端modelCode获取【流式模型】
+     * 1=通义千问  2=DeepSeek
      */
     public StreamingChatModel getStreamChatModel(String modelCode) {
-        if ("1".equals(modelCode)) {
-            return qwenStreamingChatModel;
-        } else if ("2".equals(modelCode)) {
-            return deepseekStreamingChatModel;
-        }
-        return deepseekStreamingChatModel;
+    	//根据modelCode获取模型枚举类型
+    	AiModelType aiModelType=AiModelType.fromCode(modelCode);
+    	StreamingChatModel model;
+    	switch (aiModelType) {
+		case QWEN:
+			model=qwenStreamingChatModel;
+			break;
+		case DEEPSEEK:
+			model=deepseekStreamingChatModel;
+			break;
+		default:
+			model=qwenStreamingChatModel;
+			break;
+		}
+    	return model;
     }
 }

@@ -1,5 +1,6 @@
 package org.spring.boot.admin.ai.code.entity;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 import lombok.Data;
@@ -34,10 +35,10 @@ public class ChatMemoryEntity {
 	/**
 	 * 创建时间
 	 */
-	private Date createtime;
+	private LocalDateTime createtime;
 	/**
 	 * 修改时间
 	 */
-	private Date updatetime;
+	private LocalDateTime updatetime;
 
 }

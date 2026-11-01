@@ -1,5 +1,7 @@
 package org.spring.boot.admin.ai.code.config.ai;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -9,8 +11,11 @@ import org.springframework.context.annotation.Configuration;
 import dev.langchain4j.model.chat.Capability;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.StreamingChatModel;
-import dev.langchain4j.model.openaiofficial.OpenAiOfficialChatModel;
-import dev.langchain4j.model.openaiofficial.OpenAiOfficialStreamingChatModel;
+import dev.langchain4j.model.chat.request.ResponseFormat;
+import dev.langchain4j.model.chat.request.ResponseFormatType;
+import dev.langchain4j.model.openai.OpenAiChatModel;
+import dev.langchain4j.model.openai.OpenAiChatRequestParameters;
+import dev.langchain4j.model.openai.OpenAiStreamingChatModel;
 
 /**
  * 大模型bean手动配置
@@ -48,61 +53,92 @@ public class AiConfig {
     @Value("${deepseek.open-ai.streaming-chat-model.model-name}")
     private String deepseekStreamingModelName;
     
-    /**
-     * 手动创建同步聊天模型的 Bean，并命名为 "qwenChatModel"
-     * 如果没有配置url，则需要用下面方式
-     */
+    
+    @Bean("qwenDefaultParams")
+    public OpenAiChatRequestParameters qwenDefaultParams() {
+        return OpenAiChatRequestParameters.builder()
+                .temperature(0.7)
+                .maxCompletionTokens(2048)
+                .responseFormat(ResponseFormat.builder().type(ResponseFormatType.TEXT).build())
+                .build();
+    }
+
     @Bean(name = "qwen")
-    public ChatModel qwenChatModel() {
-        return OpenAiOfficialChatModel.builder()
+    public ChatModel qwenChatModel(OpenAiChatRequestParameters qwenDefaultParams) {
+        return OpenAiChatModel.builder()
                 .apiKey(dashscopeApiKey)
                 .baseUrl(dashscopeBaseUrl)
                 .modelName(dashscopeModelName)
-                .temperature(0.7)
+                .defaultRequestParameters(qwenDefaultParams)
                 .supportedCapabilities(Set.of(Capability.RESPONSE_FORMAT_JSON_SCHEMA))
+                .logRequests(true)
+                .logResponses(true)
                 .build();
     }
 
-    /**
-     * 手动创建流式聊天模型的 Bean，并命名为 "qwenStreamingChatModel"
-     * 如果没有配置url，则需要用下面方式
-     */
     @Bean(name = "qwenStreaming")
-    public StreamingChatModel qwenStreamingChatModel() {
-        return OpenAiOfficialStreamingChatModel.builder()
-                .apiKey(dashscopeApiKey)
+    public StreamingChatModel qwenStreamingChatModel(OpenAiChatRequestParameters qwenDefaultParams) {
+        return OpenAiStreamingChatModel.builder()
+                .apiKey(dashscopeStreamingApiKey)
                 .baseUrl(dashscopeStreamingBaseUrl)
-                .modelName(dashscopeModelName)
-                .temperature(0.7)
+                .modelName(dashscopeStreamingModelName)
+                .defaultRequestParameters(qwenDefaultParams)
+                .logRequests(true)
+                .logResponses(true)
                 .build();
     }
-    
-    /**
-     * deepseek 同步模型：使用 open‑ai‑official 官方SDK
-     * Bean名称保持 openAiChatModel，兼容原有调用
-     */
+
+    @Bean("deepseekDefaultParams")
+    public OpenAiChatRequestParameters deepseekDefaultParams() {
+        return OpenAiChatRequestParameters.builder()
+                .temperature(0.7)
+                .maxCompletionTokens(4096)
+                .responseFormat(ResponseFormat.builder().type(ResponseFormatType.TEXT).build())
+                .build();
+    }
+
     @Bean(name = "deepseek")
-    public ChatModel openAiChatModel() {
-        return OpenAiOfficialChatModel.builder()
+    public ChatModel deepseekChatModel(OpenAiChatRequestParameters deepseekDefaultParams) {
+        Map<String, Object> customParameters = new HashMap<>();
+        
+        Map<String, String> thinkingMap = new HashMap<>();
+        thinkingMap.put("type", "disabled");
+        customParameters.put("thinking", thinkingMap);
+
+        return OpenAiChatModel.builder()
                 .apiKey(deepseekApiKey)
                 .baseUrl(deepseekBaseUrl)
                 .modelName(deepseekModelName)
-                .temperature(0.7)
+//                .reasoningEffort("low")
+//                .returnThinking(true)
+//                .sendThinking(true)
+                .customParameters(customParameters)
+                .defaultRequestParameters(deepseekDefaultParams)
+                .logRequests(true)
+                .logResponses(true)
                 .build();
     }
 
-    /**
-     * deepseek 流式模型：使用 open‑ai‑official 官方SDK
-     * Bean名称保持 openAiStreamingChatModel
-     */
     @Bean(name = "deepseekStreaming")
-    public StreamingChatModel openAiStreamingChatModel() {
-        return OpenAiOfficialStreamingChatModel.builder()
+    public StreamingChatModel deepseekStreamingChatModel(OpenAiChatRequestParameters deepseekDefaultParams) {
+        Map<String, Object> customParameters = new HashMap<>();
+        
+//        Map<String, String> thinkingMap = new HashMap<>();
+//        thinkingMap.put("type", "enabled");
+//        
+//        customParameters.put("thinking", thinkingMap);
+        
+        return OpenAiStreamingChatModel.builder()
                 .apiKey(deepseekStreamingApiKey)
                 .baseUrl(deepseekStreamingBaseUrl)
                 .modelName(deepseekStreamingModelName)
-                .temperature(0.7)
-                .strictTools(true)
+//                .reasoningEffort("low")
+//                .returnThinking(true)
+//                .sendThinking(true)
+                .customParameters(customParameters)
+                .defaultRequestParameters(deepseekDefaultParams)
+                .logRequests(true)
+                .logResponses(true)
                 .build();
     }
 }
