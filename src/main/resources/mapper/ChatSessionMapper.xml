@@ -3,39 +3,47 @@
 
 <mapper namespace="org.spring.boot.admin.ai.code.dao.ChatSessionDao">
 
-	<!-- 新增会话 -->
-	<insert id="addSession" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity" keyProperty="id" useGeneratedKeys="true">
-		insert into chatsession(memoryid,label,date) 
-		values 
-		(#{memoryid},#{label},#{date})
-	</insert>
-	
-	<!-- 更新会话标题 -->
-	<update id="updateSessionTitle" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity">
-		update chatsession set label=#{label} where id=#{id}
-	</update>
-	
-	<!-- 查询会话 -->
-	<select id="getSession" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity" resultType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity">
-		select 
-		id,memoryid,label,date
-		from chatsession
-		order by date desc 
+    <!-- 新增会话 -->
+    <insert id="addSession" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity"
+            keyProperty="id" useGeneratedKeys="true">
+        insert into chatsession(memoryid, username, model_code, label, date)
+        values (#{memoryid}, #{username}, #{modelCode}, #{label}, #{date})
+    </insert>
+
+    <!-- 更新会话标题 -->
+    <update id="updateSessionTitle" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity">
+        update chatsession set label=#{label} where id=#{id}
+    </update>
+
+    <!-- 按用户查询会话列表 -->
+    <select id="getSession" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity"
+            resultType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity">
+        select id, memoryid, username, model_code, label, date
+        from chatsession
+        <where>
+            <if test="username != null and username != ''">
+                and username = #{username}
+            </if>
+        </where>
+        order by date desc
+    </select>
+
+    <!-- 按主键查询会话（附带用户隔离） -->
+	<select id="getSessionById" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity"
+	        resultType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity">
+	    select id, memoryid, username, model_code, label, date
+	    from chatsession
+	    <where>
+	        and id = #{id}
+	        <if test="username != null and username != ''">
+	            and username = #{username}
+	        </if>
+	    </where>
 	</select>
-	
-	<!-- 查询会话 -->
-	<select id="getSessionById" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity" resultType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity">
-		select 
-		id,memoryid,label,date
-		from chatsession
-		<where>
-			and id=#{id}
-		</where>
-	</select>
-	
-	<!-- 删除会话 -->
+
+    <!-- 删除会话 -->
     <delete id="deleteSession" parameterType="org.spring.boot.admin.ai.code.entity.ChatSessionEntity">
-     	delete from chatsession where id=#{id}
+        delete from chatsession where id=#{id}
     </delete>
-	
+
 </mapper>

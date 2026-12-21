@@ -17,7 +17,6 @@
 		username=#{username} , 
 		message=#{message} ,
 		updatetime=#{updatetime}
-		
 		where username=#{username}
 	</update>
 	
@@ -26,15 +25,18 @@
      	delete from chatmemory where memoryid=#{memoryid}
     </delete>
 	
-	<!-- 根据会话id查询消息 -->
+	<!-- 根据会话id查询消息（按用户隔离） -->
 	<select id="getChatMemoryByMemoryId" parameterType="org.spring.boot.admin.ai.code.entity.ChatMemoryEntity" resultType="org.spring.boot.admin.ai.code.entity.ChatMemoryEntity">
 		select 
 		id,username,chatsessionid,memoryid,message,type,createtime,updatetime
 		from chatmemory
 		<where>
 			and memoryid=#{memoryid}
+			<if test="username != null and username != ''">
+				and username = #{username}
+			</if>
 		</where>
 		order by createtime asc
 	</select>
-	
+
 </mapper>

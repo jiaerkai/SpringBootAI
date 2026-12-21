@@ -5,28 +5,19 @@ import java.util.List;
 import org.spring.boot.admin.ai.code.entity.ChatSessionEntity;
 
 public interface ChatSessionSerivice {
-	/**
-	 * 添加会话
-	 */
-	public void addSession(ChatSessionEntity chatSession)throws Exception;
-	
-	/**
-	 * 删除会话
-	 */
-	public void deleteSession(ChatSessionEntity chatSession)throws Exception;
-	
-	/**
-	 * 更新会话标题
-	 */
-	public void updateSessionTitle(ChatSessionEntity chatSession)throws Exception;
-	
-	/**
-	 * 根据会话id获取会话详细
-	 */
-	public ChatSessionEntity getSessionById(ChatSessionEntity chatSession)throws Exception;
-	
-	/**
-	 * 获取会话列表
-	 */
-	public List<ChatSessionEntity> getSession()throws Exception;
+
+    /** 添加会话 */
+    public void addSession(ChatSessionEntity chatSession) throws Exception;
+
+    /** 删除会话 */
+    public void deleteSession(ChatSessionEntity chatSession) throws Exception;
+
+    /** 更新会话标题 */
+    public void updateSessionTitle(ChatSessionEntity chatSession) throws Exception;
+
+    /** 根据会话id获取会话详细 */
+    public ChatSessionEntity getSessionById(ChatSessionEntity chatSession) throws Exception;
+
+    /** 按条件获取会话列表（按用户隔离） */
+    public List<ChatSessionEntity> getSession(ChatSessionEntity query) throws Exception;
 }
