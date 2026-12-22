@@ -3,9 +3,9 @@ package org.spring.boot.admin.ai.code.config.ai;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.spring.boot.admin.ai.code.aioutput.IntentionOutput;
 import org.spring.boot.admin.ai.code.aioutput.LostRegisterOutPut;
 import org.spring.boot.admin.ai.code.aioutput.TitleOutput;
+import org.spring.boot.admin.ai.code.aioutput.ToolRouteOutput;
 import org.spring.boot.admin.ai.code.config.factory.service.LLMService;
 import org.spring.boot.admin.ai.code.utils.PromptFileLoader;
 import org.springframework.stereotype.Component;
@@ -36,19 +36,13 @@ import reactor.core.publisher.Sinks;
 public class AiLowLevelChatUtil {
 
     private final PromptFileLoader promptFileLoader;
-    
+
     public AiLowLevelChatUtil(PromptFileLoader promptFileLoader) {
-    	this.promptFileLoader=promptFileLoader;
+        this.promptFileLoader = promptFileLoader;
     }
 
     /**
      * 构建结构化 ResponseFormat
-     * 支持 JSON Schema 的模型携带完整 schema；否则只声明 JSON 类型
-     *
-     * @param llmService 模型策略
-     * @param schemaName  schema 名称
-     * @param properties 字段清单：name -> 类型（integer/string/boolean）
-     * @param required   必填字段
      */
     private ResponseFormat buildResponseFormat(LLMService llmService, String schemaName,
                                                List<SchemaProperty> properties, List<String> required) {
@@ -77,30 +71,25 @@ public class AiLowLevelChatUtil {
                             .build())
                     .build();
         }
-        // 不支持 Schema 的模型：只指定 JSON 对象
         return ResponseFormat.builder()
                 .type(ResponseFormatType.JSON)
                 .build();
     }
 
     /**
-     * 意图识别
-     *
-     * @param llmService     模型策略
-     * @param historyMsgList 历史消息
-     * @param userInput      用户输入
+     * 工具路由决策（判断这一轮走登记 / 查询 / 时间 / 闲聊）
      */
-    public IntentionOutput callIntention(LLMService llmService, List<ChatMessage> historyMsgList, String userInput) {
-        String systemPrompt = promptFileLoader.loadPrompt("getIntention.txt");
+    public ToolRouteOutput callToolRoute(LLMService llmService, List<ChatMessage> historyMsgList, String userInput) {
+        String systemPrompt = promptFileLoader.loadPrompt("toolRoute.txt");
 
         List<SchemaProperty> properties = List.of(
-                new SchemaProperty("intention", "integer"),
+                new SchemaProperty("action", "string"),
+                new SchemaProperty("keyword", "string"),
                 new SchemaProperty("output", "string")
         );
-        ResponseFormat responseFormat = buildResponseFormat(llmService, "IntentionOutput",
-                properties, List.of("intention", "output"));
+        ResponseFormat responseFormat = buildResponseFormat(llmService, "ToolRouteOutput",
+                properties, List.of("action", "keyword", "output"));
 
-        // 意图分类
         List<ChatMessage> messages = new ArrayList<>();
         messages.add(SystemMessage.from(systemPrompt));
         messages.addAll(historyMsgList);
@@ -110,21 +99,17 @@ public class AiLowLevelChatUtil {
                 .messages(messages)
                 .parameters(ChatRequestParameters.builder()
                         .responseFormat(responseFormat)
-                        .temperature(0.3)
+                        .temperature(0.2)
                         .build())
                 .build();
 
         String jsonStr = llmService.getSyncChatModel().chat(chatRequest).aiMessage().text();
-        log.info("意图原始返回:{}", jsonStr);
-        return JSON.parseObject(jsonStr, IntentionOutput.class);
+        log.info("工具路由原始返回:{}", jsonStr);
+        return JSON.parseObject(jsonStr, ToolRouteOutput.class);
     }
 
     /**
      * 失物登记
-     *
-     * @param llmService     模型策略
-     * @param historyMsgList 历史消息
-     * @param userInput      用户输入
      */
     public LostRegisterOutPut callLostRegister(LLMService llmService, List<ChatMessage> historyMsgList, String userInput) {
         String systemPrompt = promptFileLoader.loadPrompt("registerlost.txt");
@@ -160,9 +145,6 @@ public class AiLowLevelChatUtil {
 
     /**
      * 生成会话标题
-     *
-     * @param llmService     模型策略
-     * @param historyMsgList 历史消息
      */
     public TitleOutput callGenTitle(LLMService llmService, List<ChatMessage> historyMsgList) {
         String systemPrompt = promptFileLoader.loadPrompt("title.txt");
@@ -191,12 +173,35 @@ public class AiLowLevelChatUtil {
     }
 
     /**
-     * 闲聊流式底层调用
+     * 携带工具结果的同步回答：把工具返回的文本作为上下文，让模型组织成自然语言
      *
-     * @param llmService      模型策略
-     * @param historyMsgList  截断后的历史消息
-     * @param userInput       用户输入
-     * @param fullAnswerBuffer 输出参数：收集完整 AI 回答，供外层保存记忆
+     * @param toolContext 工具执行结果文本
+     */
+    public String callAnswerWithContext(LLMService llmService, List<ChatMessage> historyMsgList,
+                                        String userInput, String toolContext) {
+        String systemPrompt = promptFileLoader.loadPrompt("commonChat.txt");
+
+        List<ChatMessage> messages = new ArrayList<>();
+        messages.add(SystemMessage.from(systemPrompt));
+        if (toolContext != null && !toolContext.isEmpty()) {
+            messages.add(SystemMessage.from("以下是系统工具查询到的结果，请基于它回答用户，不要编造工具结果之外的信息：\n" + toolContext));
+        }
+        messages.addAll(historyMsgList);
+        messages.add(UserMessage.from(userInput));
+
+        ChatRequest chatRequest = ChatRequest.builder()
+                .messages(messages)
+                .parameters(ChatRequestParameters.builder()
+                        .temperature(0.7)
+                        .responseFormat(ResponseFormat.builder().type(ResponseFormatType.TEXT).build())
+                        .build())
+                .build();
+
+        return llmService.getSyncChatModel().chat(chatRequest).aiMessage().text();
+    }
+
+    /**
+     * 闲聊流式底层调用
      */
     public Flux<String> callChatStream(LLMService llmService,
                                        List<ChatMessage> historyMsgList,
@@ -218,7 +223,6 @@ public class AiLowLevelChatUtil {
                         .build())
                 .build();
 
-        // 首字时间戳占位：0 表示尚未收到第一个分片
         long[] firstTokenMs = {0};
 
         llmService.getStreamChatModel().chat(chatRequest, new StreamingChatResponseHandler() {
@@ -245,7 +249,6 @@ public class AiLowLevelChatUtil {
         });
         return sink.asFlux();
     }
-
 
     /**
      * Schema 字段描述（内部载体）

@@ -3,11 +3,26 @@
 
 <mapper namespace="org.spring.boot.admin.ai.code.dao.LostRegisterDao">
 
-	<!-- 保存 -->
-	<insert id="add" parameterType="org.spring.boot.admin.ai.code.entity.LostRegisterEntity" keyProperty="id" useGeneratedKeys="true">
-		insert into lostregister(username,phone,lostname,losttype,time) 
-		values 
-		(#{username},#{phone},#{lostname},#{losttype},#{time})
-	</insert>
-	
+    <!-- 保存 -->
+    <insert id="add" parameterType="org.spring.boot.admin.ai.code.entity.LostRegisterEntity" keyProperty="id" useGeneratedKeys="true">
+        insert into lostregister(username,phone,lostname,losttype,time)
+        values
+        (#{username},#{phone},#{lostname},#{losttype},#{time})
+    </insert>
+
+    <!-- 按关键字模糊查询；关键字为空时返回最近登记记录 -->
+    <select id="searchByKeyword" resultType="org.spring.boot.admin.ai.code.entity.LostRegisterEntity">
+        select id, username, phone, lostname, losttype, time
+        from lostregister
+        <where>
+            <if test="keyword != null and keyword != ''">
+                username like concat('%', #{keyword}, '%')
+                or lostname like concat('%', #{keyword}, '%')
+                or losttype like concat('%', #{keyword}, '%')
+                or phone like concat('%', #{keyword}, '%')
+            </if>
+        </where>
+        order by time desc
+    </select>
+
 </mapper>

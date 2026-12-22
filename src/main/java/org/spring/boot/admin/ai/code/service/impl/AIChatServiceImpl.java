@@ -3,9 +3,9 @@ package org.spring.boot.admin.ai.code.service.impl;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import org.spring.boot.admin.ai.code.aioutput.IntentionOutput;
 import org.spring.boot.admin.ai.code.aioutput.LostRegisterOutPut;
 import org.spring.boot.admin.ai.code.aioutput.TitleOutput;
+import org.spring.boot.admin.ai.code.aioutput.ToolRouteOutput;
 import org.spring.boot.admin.ai.code.config.ai.AiLowLevelChatUtil;
 import org.spring.boot.admin.ai.code.config.factory.LLMFactory;
 import org.spring.boot.admin.ai.code.config.factory.service.LLMService;
@@ -15,6 +15,8 @@ import org.spring.boot.admin.ai.code.entity.LostRegisterEntity;
 import org.spring.boot.admin.ai.code.service.AIChatService;
 import org.spring.boot.admin.ai.code.service.ChatSessionSerivice;
 import org.spring.boot.admin.ai.code.service.LostRegisterService;
+import org.spring.boot.admin.ai.code.tools.DateTimeTool;
+import org.spring.boot.admin.ai.code.tools.LostQueryTool;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
@@ -36,17 +38,22 @@ public class AIChatServiceImpl implements AIChatService {
     private final LLMFactory llmFactory;
     private final AiLowLevelChatUtil aiLowLevelChatUtil;
     private final ChatMemoryDbUtil chatMemoryDbUtil;
+    private final DateTimeTool dateTimeTool;
+    private final LostQueryTool lostQueryTool;
 
     public AIChatServiceImpl(LostRegisterService lostRegisterService, ChatSessionSerivice chatSessionSerivice,
-			LLMFactory llmFactory, AiLowLevelChatUtil aiLowLevelChatUtil, ChatMemoryDbUtil chatMemoryDbUtil) {
-		this.lostRegisterService = lostRegisterService;
-		this.chatSessionSerivice = chatSessionSerivice;
-		this.llmFactory = llmFactory;
-		this.aiLowLevelChatUtil = aiLowLevelChatUtil;
-		this.chatMemoryDbUtil = chatMemoryDbUtil;
-	}
+            LLMFactory llmFactory, AiLowLevelChatUtil aiLowLevelChatUtil, ChatMemoryDbUtil chatMemoryDbUtil,
+            DateTimeTool dateTimeTool, LostQueryTool lostQueryTool) {
+        this.lostRegisterService = lostRegisterService;
+        this.chatSessionSerivice = chatSessionSerivice;
+        this.llmFactory = llmFactory;
+        this.aiLowLevelChatUtil = aiLowLevelChatUtil;
+        this.chatMemoryDbUtil = chatMemoryDbUtil;
+        this.dateTimeTool = dateTimeTool;
+        this.lostQueryTool = lostQueryTool;
+    }
 
-	@Override
+    @Override
     public Flux<String> chatStream(String data) {
         long t0 = System.currentTimeMillis();
         try {
@@ -82,75 +89,65 @@ public class AIChatServiceImpl implements AIChatService {
             List<ChatMessage> historyMsgList = windowChatMemory.messages();
             long t3 = System.currentTimeMillis();
 
-            // 4. 意图识别（同步阻塞模型调用，首字前主要耗时段）
-            IntentionOutput intentionOutput = aiLowLevelChatUtil.callIntention(llmService, historyMsgList, message);
-            log.info("意图为：{}", intentionOutput);
+            // 4. 工具路由决策（同步阻塞模型调用）
+            ToolRouteOutput route = aiLowLevelChatUtil.callToolRoute(llmService, historyMsgList, message);
+            String action = route.getAction() == null ? "chat" : route.getAction();
+            log.info("工具路由决策: {}", route);
             long t4 = System.currentTimeMillis();
 
             Flux<String> resultFlux;
             String finalAiReply;
 
-            switch (intentionOutput.getIntention()) {
-                case 1: {
-                    // 失物登记：结构化抽取 + 入库（第二次同步模型调用）
+            switch (action) {
+                case "register": {
+                    // 失物登记：结构化抽取 + 入库
                     LostRegisterOutPut lostRegisterOutPut = aiLowLevelChatUtil.callLostRegister(llmService, historyMsgList, message);
                     saveLostRegister(lostRegisterOutPut);
                     finalAiReply = lostRegisterOutPut.getOutput();
                     resultFlux = Flux.just(finalAiReply);
 
-                    UserMessage userMsg = UserMessage.from(message);
-                    AiMessage aiMsg = AiMessage.from(finalAiReply);
-                    chatMemoryDbUtil.saveChatMessageToDb(memoryid, username, String.valueOf(sessionid), userMsg);
-                    chatMemoryDbUtil.saveChatMessageToDb(memoryid, username, String.valueOf(sessionid), aiMsg);
+                    saveRound(memoryid, username, String.valueOf(sessionid), message, finalAiReply);
                     tryGenTitle(chatSession, dbHistoryList, llmService);
-                    long t5 = System.currentTimeMillis();
-                    log.info("[耗时] 解析参数/取模型={}ms, 查会话={}ms, 读历史={}ms, 意图识别={}ms, 失物登记={}ms, 业务段总计={}ms",
-                            t1 - t0, t2 - t1, t3 - t2, t4 - t3, t5 - t4, t5 - t0);
+                    log.info("[耗时] 取模型={}ms, 查会话={}ms, 读历史={}ms, 路由={}ms, 登记={}ms",
+                            t1 - t0, t2 - t1, t3 - t2, t4 - t3, System.currentTimeMillis() - t4);
                     break;
                 }
-                case 2: {
-                    finalAiReply = "暂未实现找到失物登记";
+                case "lost_query": {
+                    // 工具：查询失物记录，结果回填后由模型组织语言
+                    String keyword = ObjectUtils.isEmpty(route.getKeyword()) ? message : route.getKeyword();
+                    String toolResult = lostQueryTool.searchLost(keyword);
+                    finalAiReply = aiLowLevelChatUtil.callAnswerWithContext(llmService, historyMsgList, message, toolResult);
                     resultFlux = Flux.just(finalAiReply);
-                    UserMessage userMsg = UserMessage.from(message);
-                    AiMessage aiMsg = AiMessage.from(finalAiReply);
-                    chatMemoryDbUtil.saveChatMessageToDb(memoryid, username, String.valueOf(sessionid), userMsg);
-                    chatMemoryDbUtil.saveChatMessageToDb(memoryid, username, String.valueOf(sessionid), aiMsg);
+
+                    saveRound(memoryid, username, String.valueOf(sessionid), message, finalAiReply);
                     tryGenTitle(chatSession, dbHistoryList, llmService);
-                    long t5 = System.currentTimeMillis();
-                    log.info("[耗时] 解析参数/取模型={}ms, 查会话={}ms, 读历史={}ms, 意图识别={}ms, 业务段总计={}ms",
-                            t1 - t0, t2 - t1, t3 - t2, t4 - t3, t5 - t0);
+                    log.info("[耗时] 取模型={}ms, 查会话={}ms, 读历史={}ms, 路由={}ms, 查询回答={}ms",
+                            t1 - t0, t2 - t1, t3 - t2, t4 - t3, System.currentTimeMillis() - t4);
                     break;
                 }
-                case 3: {
-                    finalAiReply = "暂未实现失物查询";
+                case "time": {
+                    // 工具：取当前时间，结果回填后由模型组织语言
+                    String toolResult = dateTimeTool.currentTime();
+                    finalAiReply = aiLowLevelChatUtil.callAnswerWithContext(llmService, historyMsgList, message, toolResult);
                     resultFlux = Flux.just(finalAiReply);
-                    UserMessage userMsg = UserMessage.from(message);
-                    AiMessage aiMsg = AiMessage.from(finalAiReply);
-                    chatMemoryDbUtil.saveChatMessageToDb(memoryid, username, String.valueOf(sessionid), userMsg);
-                    chatMemoryDbUtil.saveChatMessageToDb(memoryid, username, String.valueOf(sessionid), aiMsg);
+
+                    saveRound(memoryid, username, String.valueOf(sessionid), message, finalAiReply);
                     tryGenTitle(chatSession, dbHistoryList, llmService);
-                    long t5 = System.currentTimeMillis();
-                    log.info("[耗时] 解析参数/取模型={}ms, 查会话={}ms, 读历史={}ms, 意图识别={}ms, 业务段总计={}ms",
-                            t1 - t0, t2 - t1, t3 - t2, t4 - t3, t5 - t0);
+                    log.info("[耗时] 取模型={}ms, 查会话={}ms, 读历史={}ms, 路由={}ms, 时间回答={}ms",
+                            t1 - t0, t2 - t1, t3 - t2, t4 - t3, System.currentTimeMillis() - t4);
                     break;
                 }
                 default: {
-                    // 闲聊流式：记忆与标题在流完成后保存
-                    long t5 = System.currentTimeMillis();
-                    log.info("[耗时] 解析参数/取模型={}ms, 查会话={}ms, 读历史={}ms, 意图识别={}ms, 进入流式前总计={}ms",
-                            t1 - t0, t2 - t1, t3 - t2, t4 - t3, t5 - t0);
+                    // 普通闲聊流式：记忆与标题在流完成后保存
+                    log.info("[耗时] 进入流式前: 取模型={}ms, 查会话={}ms, 读历史={}ms, 路由={}ms",
+                            t1 - t0, t2 - t1, t3 - t2, t4 - t3);
 
                     StringBuilder aiFullBuffer = new StringBuilder();
                     resultFlux = aiLowLevelChatUtil.callChatStream(llmService, historyMsgList, message, aiFullBuffer)
                             .doOnComplete(() -> {
-                                long tEnd = System.currentTimeMillis();
-                                log.info("[耗时] 闲聊流式整段返回={}ms, 会话总耗时={}ms", tEnd - t5, tEnd - t0);
                                 String aiText = aiFullBuffer.toString();
                                 if (!ObjectUtils.isEmpty(aiText)) {
-                                    UserMessage userMsg = UserMessage.from(message);
-                                    AiMessage aiMsg = AiMessage.from(aiText);
-                                    chatMemoryDbUtil.saveChatMessageToDb(memoryid, username, String.valueOf(sessionid), userMsg);
-                                    chatMemoryDbUtil.saveChatMessageToDb(memoryid, username, String.valueOf(sessionid), aiMsg);
+                                    saveRound(memoryid, username, String.valueOf(sessionid), message, aiText);
                                 }
                                 tryGenTitle(chatSession, dbHistoryList, llmService);
                             })
@@ -163,6 +160,16 @@ public class AIChatServiceImpl implements AIChatService {
             log.error("对话异常", e);
             return Flux.just("系统异常");
         }
+    }
+
+    /**
+     * 保存一轮用户 + AI 消息到记忆库
+     */
+    private void saveRound(String memoryid, String username, String sessionid, String userMessage, String aiReply) {
+        UserMessage userMsg = UserMessage.from(userMessage);
+        AiMessage aiMsg = AiMessage.from(aiReply);
+        chatMemoryDbUtil.saveChatMessageToDb(memoryid, username, sessionid, userMsg);
+        chatMemoryDbUtil.saveChatMessageToDb(memoryid, username, sessionid, aiMsg);
     }
 
     /**

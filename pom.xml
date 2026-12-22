@@ -100,6 +100,13 @@
 			<version>3.0.3</version>
 		</dependency>
 		
+		<!-- Redis：向量存储 -->
+		<dependency>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-starter-data-redis</artifactId>
+		</dependency>
+
+		
 		<!-- WebSocket -->
 		<dependency>
 		    <groupId>org.springframework.boot</groupId>
