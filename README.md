@@ -1,4 +1,4 @@
-# SpringBoot AI 对话服务 + 管理后台 工程说明
+# SpringBoot AI agent开发 + 管理后台 工程说明
 
 ## 一、项目简介
 
