@@ -7,7 +7,7 @@ import org.spring.boot.admin.ai.code.aioutput.IntentionOutput;
 import org.spring.boot.admin.ai.code.aioutput.LostRegisterOutPut;
 import org.spring.boot.admin.ai.code.aioutput.TitleOutput;
 import org.spring.boot.admin.ai.code.config.ai.AiLowLevelChatUtil;
-import org.spring.boot.admin.ai.code.config.ai.AiModelProvider;
+import org.spring.boot.admin.ai.code.config.factory.LLMFactory;
 import org.spring.boot.admin.ai.code.config.factory.service.LLMService;
 import org.spring.boot.admin.ai.code.config.memory.ChatMemoryDbUtil;
 import org.spring.boot.admin.ai.code.entity.ChatSessionEntity;
@@ -33,15 +33,15 @@ public class AIChatServiceImpl implements AIChatService {
 
     private final LostRegisterService lostRegisterService;
     private final ChatSessionSerivice chatSessionSerivice;
-    private final AiModelProvider aiModelProvider;
+    private final LLMFactory llmFactory;
     private final AiLowLevelChatUtil aiLowLevelChatUtil;
     private final ChatMemoryDbUtil chatMemoryDbUtil;
 
     public AIChatServiceImpl(LostRegisterService lostRegisterService, ChatSessionSerivice chatSessionSerivice,
-			AiModelProvider aiModelProvider, AiLowLevelChatUtil aiLowLevelChatUtil, ChatMemoryDbUtil chatMemoryDbUtil) {
+			LLMFactory llmFactory, AiLowLevelChatUtil aiLowLevelChatUtil, ChatMemoryDbUtil chatMemoryDbUtil) {
 		this.lostRegisterService = lostRegisterService;
 		this.chatSessionSerivice = chatSessionSerivice;
-		this.aiModelProvider = aiModelProvider;
+		this.llmFactory = llmFactory;
 		this.aiLowLevelChatUtil = aiLowLevelChatUtil;
 		this.chatMemoryDbUtil = chatMemoryDbUtil;
 	}
@@ -59,7 +59,7 @@ public class AIChatServiceImpl implements AIChatService {
             // 1. 工厂按 code 取模型策略；非法模型直接返回友好提示，不静默回退
             LLMService llmService;
             try {
-                llmService = aiModelProvider.getService(modelCode);
+                llmService = llmFactory.getByCode(modelCode);
             } catch (IllegalArgumentException ex) {
                 log.warn("非法模型编码: {}", modelCode);
                 return Flux.just("所选模型不可用，请重新选择");

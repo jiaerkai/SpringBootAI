@@ -8,11 +8,8 @@ import org.spring.boot.admin.ai.code.aioutput.LostRegisterOutPut;
 import org.spring.boot.admin.ai.code.aioutput.TitleOutput;
 import org.spring.boot.admin.ai.code.config.factory.service.LLMService;
 import org.spring.boot.admin.ai.code.utils.PromptFileLoader;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-
 import com.alibaba.fastjson2.JSON;
-
 import dev.langchain4j.data.message.ChatMessage;
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
@@ -38,8 +35,11 @@ import reactor.core.publisher.Sinks;
 @Component
 public class AiLowLevelChatUtil {
 
-    @Autowired
-    private PromptFileLoader promptFileLoader;
+    private final PromptFileLoader promptFileLoader;
+    
+    public AiLowLevelChatUtil(PromptFileLoader promptFileLoader) {
+    	this.promptFileLoader=promptFileLoader;
+    }
 
     /**
      * 构建结构化 ResponseFormat

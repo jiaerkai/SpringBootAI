@@ -3,7 +3,6 @@ package org.spring.boot.admin.ai.code.tools;
 import org.spring.boot.admin.ai.code.entity.LostRegisterEntity;
 import org.spring.boot.admin.ai.code.service.LostRegisterService;
 import org.spring.boot.admin.ai.code.utils.ResponseResult;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import dev.langchain4j.agent.tool.Tool;
@@ -13,9 +12,12 @@ import lombok.extern.slf4j.Slf4j;
 @Component
 public class LostRegisterTool {
 	
-	@Autowired
-	private LostRegisterService lostRegisterService;
+	private final LostRegisterService lostRegisterService;
 	
+	public LostRegisterTool(LostRegisterService lostRegisterService) {
+		this.lostRegisterService = lostRegisterService;
+	}
+
 	@Tool(value = "失物资料齐全后调用登记入库")
     public ResponseResult saveLostInfo(String username, String phone, String lostname, String losttype) {
         try {

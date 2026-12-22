@@ -6,13 +6,11 @@ import java.util.List;
 
 import org.spring.boot.admin.ai.code.entity.ChatMemoryEntity;
 import org.spring.boot.admin.ai.code.service.ChatMemoryService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import dev.langchain4j.data.message.ChatMessage;
 import dev.langchain4j.data.message.ChatMessageDeserializer;
 import dev.langchain4j.data.message.ChatMessageSerializer;
-import dev.langchain4j.data.message.UserMessage;
 import lombok.extern.slf4j.Slf4j;
 
 /**

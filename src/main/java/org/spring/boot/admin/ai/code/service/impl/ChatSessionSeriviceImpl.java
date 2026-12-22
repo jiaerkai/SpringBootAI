@@ -7,7 +7,6 @@ import org.spring.boot.admin.ai.code.dao.ChatSessionDao;
 import org.spring.boot.admin.ai.code.entity.ChatMemoryEntity;
 import org.spring.boot.admin.ai.code.entity.ChatSessionEntity;
 import org.spring.boot.admin.ai.code.service.ChatSessionSerivice;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,12 +14,15 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(rollbackFor = Exception.class)
 public class ChatSessionSeriviceImpl implements ChatSessionSerivice {
 
-    @Autowired
-    private ChatSessionDao chatSessionDao;
-    @Autowired
-    private ChatMemoryDao chatMemoryDao;
+    private final ChatSessionDao chatSessionDao;
+    private final ChatMemoryDao chatMemoryDao;
 
-    /** 添加会话 */
+    public ChatSessionSeriviceImpl(ChatSessionDao chatSessionDao, ChatMemoryDao chatMemoryDao) {
+		this.chatSessionDao = chatSessionDao;
+		this.chatMemoryDao = chatMemoryDao;
+	}
+
+	/** 添加会话 */
     public void addSession(ChatSessionEntity chatSession) throws Exception {
         chatSessionDao.addSession(chatSession);
     }
