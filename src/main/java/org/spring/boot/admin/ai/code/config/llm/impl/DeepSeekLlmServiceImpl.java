@@ -16,32 +16,53 @@ import dev.langchain4j.model.openai.OpenAiChatRequestParameters;
 import dev.langchain4j.model.openai.OpenAiStreamingChatModel;
 
 /**
- * DeepSeek（OpenAI 兼容模式接入）
+ * DeepSeek 模型策略实现。
+ *
+ * <p>当前同样通过 OpenAI 兼容协议接入，模型编码为配置中的 {@code "2"}。</p>
+ *
+ * <p>是否使用 JSON Schema 由配置项 {@code json-schema-supported} 控制；
+ * 当前同步模型构造时没有像通义实现一样显式声明
+ * {@code RESPONSE_FORMAT_JSON_SCHEMA} 能力。</p>
  *
  * 作者：贾二凯
  */
 @Service
 public class DeepSeekLlmServiceImpl implements LlmService {
 
+    /**
+     * 当前 DeepSeek 模型配置。
+     */
     private final LlmModelProperties.ModelConfig config;
 
+    /**
+     * 同步模型实例。
+     */
     private final ChatModel chatModel;
+
+    /**
+     * 流式模型实例。
+     */
     private final StreamingChatModel streamingChatModel;
 
     public DeepSeekLlmServiceImpl(LlmModelProperties properties) {
-        // 从配置清单中取 code=2 的 DeepSeek 配置
+        // 从模型清单中选择 code=2 的 DeepSeek 配置
         this.config = properties.getModels().stream()
                 .filter(m -> "2".equals(m.getCode()))
                 .findFirst()
-                .orElseThrow(() -> new IllegalStateException("未配置 DeepSeek 模型(code=2)"));
+                .orElseThrow(() ->
+                        new IllegalStateException("未配置 DeepSeek 模型(code=2)"));
 
-        OpenAiChatRequestParameters params = OpenAiChatRequestParameters.builder()
-                .temperature(config.getTemperature())
-                .maxCompletionTokens(config.getMaxCompletionTokens())
-                .responseFormat(ResponseFormat.builder().type(ResponseFormatType.TEXT).build())
-                .build();
+        // 普通对话默认使用 TEXT 响应格式；结构化请求会在每次调用时覆盖
+        OpenAiChatRequestParameters params =
+                OpenAiChatRequestParameters.builder()
+                        .temperature(config.getTemperature())
+                        .maxCompletionTokens(config.getMaxCompletionTokens())
+                        .responseFormat(ResponseFormat.builder()
+                                .type(ResponseFormatType.TEXT)
+                                .build())
+                        .build();
 
-        // DeepSeek 关闭思考（沿用你原配置）
+        // 沿用原有配置，通过兼容参数关闭思考模式
         Map<String, Object> customParameters = new HashMap<>();
         Map<String, String> thinkingMap = new HashMap<>();
         thinkingMap.put("type", "disabled");
