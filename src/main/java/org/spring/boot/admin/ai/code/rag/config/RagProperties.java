@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 
 /**
  * RAG 向量检索配置绑定
- * 对应 application.properties 中 rag.* 与 spring.data.redis.*
  *
  * 作者：贾二凯
  */
