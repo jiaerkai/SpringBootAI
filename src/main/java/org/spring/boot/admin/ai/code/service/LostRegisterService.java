@@ -7,13 +7,13 @@ import org.spring.boot.admin.ai.code.entity.LostRegisterEntity;
 public interface LostRegisterService {
 
     /**
-     * 保存
+     * 保存失物登记记录
      */
     public void add(LostRegisterEntity lostRegister) throws Exception;
 
     /**
-     * 按关键字查询失物记录
+     * 拉取全部失物记录（应用启动时重建向量索引）
      */
-    public List<LostRegisterEntity> search(String keyword) throws Exception;
+    public List<LostRegisterEntity> listAll() throws Exception;
 
 }

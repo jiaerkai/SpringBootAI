@@ -6,18 +6,18 @@ import org.spring.boot.admin.ai.code.dao.ChatMemoryDao;
 import org.spring.boot.admin.ai.code.dao.ChatSessionDao;
 import org.spring.boot.admin.ai.code.entity.ChatMemoryEntity;
 import org.spring.boot.admin.ai.code.entity.ChatSessionEntity;
-import org.spring.boot.admin.ai.code.service.ChatSessionSerivice;
+import org.spring.boot.admin.ai.code.service.ChatSessionService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional(rollbackFor = Exception.class)
-public class ChatSessionSeriviceImpl implements ChatSessionSerivice {
+public class ChatSessionServiceImpl implements ChatSessionService {
 
     private final ChatSessionDao chatSessionDao;
     private final ChatMemoryDao chatMemoryDao;
 
-    public ChatSessionSeriviceImpl(ChatSessionDao chatSessionDao, ChatMemoryDao chatMemoryDao) {
+    public ChatSessionServiceImpl(ChatSessionDao chatSessionDao, ChatMemoryDao chatMemoryDao) {
 		this.chatSessionDao = chatSessionDao;
 		this.chatMemoryDao = chatMemoryDao;
 	}

@@ -1,4 +1,4 @@
-package org.spring.boot.admin.ai.code.aioutput;
+package org.spring.boot.admin.ai.code.dto.ai;
 
 import dev.langchain4j.model.output.structured.Description;
 import lombok.Data;
@@ -9,7 +9,7 @@ import lombok.Data;
  * 作者：贾二凯
  */
 @Data
-public class LostRegisterOutPut {
+public class LostRegisterOutput {
 	/**
 	 * 大模型对用户的输出
 	 */

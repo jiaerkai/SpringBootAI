@@ -3,20 +3,22 @@ package org.spring.boot.admin.ai.code.service.impl;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import org.spring.boot.admin.ai.code.aioutput.LostRegisterOutPut;
-import org.spring.boot.admin.ai.code.aioutput.TitleOutput;
-import org.spring.boot.admin.ai.code.aioutput.ToolRouteOutput;
-import org.spring.boot.admin.ai.code.config.ai.AiLowLevelChatUtil;
-import org.spring.boot.admin.ai.code.config.factory.LLMFactory;
-import org.spring.boot.admin.ai.code.config.factory.service.LLMService;
-import org.spring.boot.admin.ai.code.config.memory.ChatMemoryDbUtil;
+import org.spring.boot.admin.ai.code.dto.ai.LostRegisterOutput;
+import org.spring.boot.admin.ai.code.dto.ai.TitleOutput;
+import org.spring.boot.admin.ai.code.dto.ai.ToolRouteOutput;
+import org.spring.boot.admin.ai.code.config.llm.AiLowLevelChatUtil;
+import org.spring.boot.admin.ai.code.config.llm.LlmFactory;
+import org.spring.boot.admin.ai.code.config.llm.LlmService;
+import org.spring.boot.admin.ai.code.config.memory.ChatMemoryManager;
 import org.spring.boot.admin.ai.code.entity.ChatSessionEntity;
 import org.spring.boot.admin.ai.code.entity.LostRegisterEntity;
+import org.spring.boot.admin.ai.code.rag.ingest.VectorIngestService;
+import org.spring.boot.admin.ai.code.rag.retrieval.RetrievedItem;
+import org.spring.boot.admin.ai.code.rag.retrieval.VectorRetriever;
 import org.spring.boot.admin.ai.code.service.AIChatService;
-import org.spring.boot.admin.ai.code.service.ChatSessionSerivice;
+import org.spring.boot.admin.ai.code.service.ChatSessionService;
 import org.spring.boot.admin.ai.code.service.LostRegisterService;
 import org.spring.boot.admin.ai.code.tools.DateTimeTool;
-import org.spring.boot.admin.ai.code.tools.LostQueryTool;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
@@ -34,28 +36,29 @@ import reactor.core.publisher.Flux;
 public class AIChatServiceImpl implements AIChatService {
 
     private final LostRegisterService lostRegisterService;
-    private final ChatSessionSerivice chatSessionSerivice;
-    private final LLMFactory llmFactory;
+    private final ChatSessionService chatSessionService;
+    private final LlmFactory llmFactory;
     private final AiLowLevelChatUtil aiLowLevelChatUtil;
-    private final ChatMemoryDbUtil chatMemoryDbUtil;
+    private final ChatMemoryManager chatMemoryManager;
     private final DateTimeTool dateTimeTool;
-    private final LostQueryTool lostQueryTool;
+    private final VectorRetriever vectorRetriever;
+    private final VectorIngestService vectorIngestService;
 
-    public AIChatServiceImpl(LostRegisterService lostRegisterService, ChatSessionSerivice chatSessionSerivice,
-            LLMFactory llmFactory, AiLowLevelChatUtil aiLowLevelChatUtil, ChatMemoryDbUtil chatMemoryDbUtil,
-            DateTimeTool dateTimeTool, LostQueryTool lostQueryTool) {
+    public AIChatServiceImpl(LostRegisterService lostRegisterService, ChatSessionService chatSessionService,
+            LlmFactory llmFactory, AiLowLevelChatUtil aiLowLevelChatUtil, ChatMemoryManager chatMemoryManager,
+            DateTimeTool dateTimeTool, VectorRetriever vectorRetriever, VectorIngestService vectorIngestService) {
         this.lostRegisterService = lostRegisterService;
-        this.chatSessionSerivice = chatSessionSerivice;
+        this.chatSessionService = chatSessionService;
         this.llmFactory = llmFactory;
         this.aiLowLevelChatUtil = aiLowLevelChatUtil;
-        this.chatMemoryDbUtil = chatMemoryDbUtil;
+        this.chatMemoryManager = chatMemoryManager;
         this.dateTimeTool = dateTimeTool;
-        this.lostQueryTool = lostQueryTool;
+        this.vectorRetriever = vectorRetriever;
+        this.vectorIngestService = vectorIngestService;
     }
 
     @Override
     public Flux<String> chatStream(String data) {
-        long t0 = System.currentTimeMillis();
         try {
             JSONObject dataObj = JSONObject.parseObject(data);
             String modelCode = dataObj.getString("model");
@@ -64,65 +67,61 @@ public class AIChatServiceImpl implements AIChatService {
             Integer sessionid = dataObj.getInteger("sessionid");
 
             // 1. 工厂按 code 取模型策略；非法模型直接返回友好提示，不静默回退
-            LLMService llmService;
+            LlmService llmService;
             try {
                 llmService = llmFactory.getByCode(modelCode);
             } catch (IllegalArgumentException ex) {
                 log.warn("非法模型编码: {}", modelCode);
                 return Flux.just("所选模型不可用，请重新选择");
             }
-            long t1 = System.currentTimeMillis();
 
             // 2. 查会话，取 memoryid
             ChatSessionEntity chatSessionEntity = new ChatSessionEntity();
             chatSessionEntity.setId(sessionid);
-            ChatSessionEntity chatSession = chatSessionSerivice.getSessionById(chatSessionEntity);
+            ChatSessionEntity chatSession = chatSessionService.getSessionById(chatSessionEntity);
             String memoryid = chatSession.getMemoryid();
-            long t2 = System.currentTimeMillis();
 
             // 3. 读取历史并截 16 条窗口
-            List<ChatMessage> dbHistoryList = chatMemoryDbUtil.loadChatMessageFromDb(memoryid, username);
+            List<ChatMessage> dbHistoryList = chatMemoryManager.loadChatMessageFromDb(memoryid, username);
             MessageWindowChatMemory windowChatMemory = MessageWindowChatMemory.builder()
                     .maxMessages(16)
                     .build();
             dbHistoryList.forEach(windowChatMemory::add);
             List<ChatMessage> historyMsgList = windowChatMemory.messages();
-            long t3 = System.currentTimeMillis();
 
             // 4. 工具路由决策（同步阻塞模型调用）
             ToolRouteOutput route = aiLowLevelChatUtil.callToolRoute(llmService, historyMsgList, message);
             String action = route.getAction() == null ? "chat" : route.getAction();
             log.info("工具路由决策: {}", route);
-            long t4 = System.currentTimeMillis();
 
             Flux<String> resultFlux;
             String finalAiReply;
 
             switch (action) {
                 case "register": {
-                    // 失物登记：结构化抽取 + 入库
-                    LostRegisterOutPut lostRegisterOutPut = aiLowLevelChatUtil.callLostRegister(llmService, historyMsgList, message);
-                    saveLostRegister(lostRegisterOutPut);
-                    finalAiReply = lostRegisterOutPut.getOutput();
+                    // 失物登记：结构化抽取 + 入库，成功后写入向量库
+                    LostRegisterOutput lostRegisterOutput = aiLowLevelChatUtil.callLostRegister(llmService, historyMsgList, message);
+                    LostRegisterEntity entity = saveLostRegister(lostRegisterOutput);
+                    if (entity != null) {
+                        vectorIngestService.ingestLost(entity);
+                    }
+                    finalAiReply = lostRegisterOutput.getOutput();
                     resultFlux = Flux.just(finalAiReply);
 
                     saveRound(memoryid, username, String.valueOf(sessionid), message, finalAiReply);
                     tryGenTitle(chatSession, dbHistoryList, llmService);
-                    log.info("[耗时] 取模型={}ms, 查会话={}ms, 读历史={}ms, 路由={}ms, 登记={}ms",
-                            t1 - t0, t2 - t1, t3 - t2, t4 - t3, System.currentTimeMillis() - t4);
                     break;
                 }
                 case "lost_query": {
-                    // 工具：查询失物记录，结果回填后由模型组织语言
-                    String keyword = ObjectUtils.isEmpty(route.getKeyword()) ? message : route.getKeyword();
-                    String toolResult = lostQueryTool.searchLost(keyword);
+                    // 向量语义召回 + 关键词兜底，命中片段回填后由模型组织语言
+                    List<RetrievedItem> lostHits = vectorRetriever.search("lost", message);
+                    String context = vectorRetriever.buildContext(lostHits);
+                    String toolResult = ObjectUtils.isEmpty(context) ? "未查询到相关失物记录。" : context;
                     finalAiReply = aiLowLevelChatUtil.callAnswerWithContext(llmService, historyMsgList, message, toolResult);
                     resultFlux = Flux.just(finalAiReply);
 
                     saveRound(memoryid, username, String.valueOf(sessionid), message, finalAiReply);
                     tryGenTitle(chatSession, dbHistoryList, llmService);
-                    log.info("[耗时] 取模型={}ms, 查会话={}ms, 读历史={}ms, 路由={}ms, 查询回答={}ms",
-                            t1 - t0, t2 - t1, t3 - t2, t4 - t3, System.currentTimeMillis() - t4);
                     break;
                 }
                 case "time": {
@@ -133,15 +132,10 @@ public class AIChatServiceImpl implements AIChatService {
 
                     saveRound(memoryid, username, String.valueOf(sessionid), message, finalAiReply);
                     tryGenTitle(chatSession, dbHistoryList, llmService);
-                    log.info("[耗时] 取模型={}ms, 查会话={}ms, 读历史={}ms, 路由={}ms, 时间回答={}ms",
-                            t1 - t0, t2 - t1, t3 - t2, t4 - t3, System.currentTimeMillis() - t4);
                     break;
                 }
                 default: {
                     // 普通闲聊流式：记忆与标题在流完成后保存
-                    log.info("[耗时] 进入流式前: 取模型={}ms, 查会话={}ms, 读历史={}ms, 路由={}ms",
-                            t1 - t0, t2 - t1, t3 - t2, t4 - t3);
-
                     StringBuilder aiFullBuffer = new StringBuilder();
                     resultFlux = aiLowLevelChatUtil.callChatStream(llmService, historyMsgList, message, aiFullBuffer)
                             .doOnComplete(() -> {
@@ -168,44 +162,49 @@ public class AIChatServiceImpl implements AIChatService {
     private void saveRound(String memoryid, String username, String sessionid, String userMessage, String aiReply) {
         UserMessage userMsg = UserMessage.from(userMessage);
         AiMessage aiMsg = AiMessage.from(aiReply);
-        chatMemoryDbUtil.saveChatMessageToDb(memoryid, username, sessionid, userMsg);
-        chatMemoryDbUtil.saveChatMessageToDb(memoryid, username, sessionid, aiMsg);
+        chatMemoryManager.saveChatMessageToDb(memoryid, username, sessionid, userMsg);
+        chatMemoryManager.saveChatMessageToDb(memoryid, username, sessionid, aiMsg);
     }
 
     /**
      * 仅首次对话生成标题
      */
-    private void tryGenTitle(ChatSessionEntity chatSession, List<ChatMessage> dbHistoryList, LLMService llmService) {
+    private void tryGenTitle(ChatSessionEntity chatSession, List<ChatMessage> dbHistoryList, LlmService llmService) {
         if (!ObjectUtils.isEmpty(dbHistoryList) || !ObjectUtils.isEmpty(chatSession.getLabel())) {
             return;
         }
         try {
             TitleOutput titleOutput = aiLowLevelChatUtil.callGenTitle(llmService, dbHistoryList);
             chatSession.setLabel(titleOutput.getTitle());
-            chatSessionSerivice.updateSessionTitle(chatSession);
+            chatSessionService.updateSessionTitle(chatSession);
         } catch (Exception e) {
             log.error("生成会话标题失败", e);
         }
     }
 
-    private void saveLostRegister(LostRegisterOutPut lostRegisterOutPut) {
-        if (lostRegisterOutPut == null) {
-            return;
+    /**
+     * 失物登记入库；返回入库实体（含回填主键），信息不全返回 null
+     */
+    private LostRegisterEntity saveLostRegister(LostRegisterOutput lostRegisterOutput) {
+        if (lostRegisterOutput == null) {
+            return null;
         }
-        log.info("失物登记解析结果:{}", lostRegisterOutPut);
+        log.info("失物登记解析结果:{}", lostRegisterOutput);
         try {
-            if (Boolean.TRUE.equals(lostRegisterOutPut.getCompleted())) {
+            if (Boolean.TRUE.equals(lostRegisterOutput.getCompleted())) {
                 LostRegisterEntity lostRegisterEntity = new LostRegisterEntity();
-                lostRegisterEntity.setUsername(lostRegisterOutPut.getUsername());
-                lostRegisterEntity.setPhone(lostRegisterOutPut.getPhone());
-                lostRegisterEntity.setLostname(lostRegisterOutPut.getLostname());
-                lostRegisterEntity.setLosttype(lostRegisterOutPut.getLosttype());
+                lostRegisterEntity.setUsername(lostRegisterOutput.getUsername());
+                lostRegisterEntity.setPhone(lostRegisterOutput.getPhone());
+                lostRegisterEntity.setLostname(lostRegisterOutput.getLostname());
+                lostRegisterEntity.setLosttype(lostRegisterOutput.getLosttype());
                 lostRegisterEntity.setTime(LocalDateTime.now());
                 lostRegisterService.add(lostRegisterEntity);
                 log.info("失物登记信息入库成功");
+                return lostRegisterEntity;
             }
         } catch (Exception e) {
             log.error("失物登记数据库入库失败", e);
         }
+        return null;
     }
 }

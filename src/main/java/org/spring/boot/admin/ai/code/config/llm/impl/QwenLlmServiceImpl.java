@@ -1,12 +1,13 @@
-package org.spring.boot.admin.ai.code.config.factory.service.impl;
+package org.spring.boot.admin.ai.code.config.llm.impl;
 
 import java.util.HashMap;
-import java.util.Map;
+import java.util.Set;
 
-import org.spring.boot.admin.ai.code.config.ai.LlmModelProperties;
-import org.spring.boot.admin.ai.code.config.factory.service.LLMService;
+import org.spring.boot.admin.ai.code.config.llm.LlmModelProperties;
+import org.spring.boot.admin.ai.code.config.llm.LlmService;
 import org.springframework.stereotype.Service;
 
+import dev.langchain4j.model.chat.Capability;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.StreamingChatModel;
 import dev.langchain4j.model.chat.request.ResponseFormat;
@@ -16,24 +17,24 @@ import dev.langchain4j.model.openai.OpenAiChatRequestParameters;
 import dev.langchain4j.model.openai.OpenAiStreamingChatModel;
 
 /**
- * DeepSeek（OpenAI 兼容模式接入）
+ * 通义千问（OpenAI 兼容模式接入）
  *
  * 作者：贾二凯
  */
 @Service
-public class DeepSeekLLMServiceImpl implements LLMService {
+public class QwenLlmServiceImpl implements LlmService {
 
     private final LlmModelProperties.ModelConfig config;
 
     private final ChatModel chatModel;
     private final StreamingChatModel streamingChatModel;
 
-    public DeepSeekLLMServiceImpl(LlmModelProperties properties) {
-        // 从配置清单中取 code=2 的 DeepSeek 配置
+    public QwenLlmServiceImpl(LlmModelProperties properties) {
+        // 从配置清单中取 code=1 的通义配置
         this.config = properties.getModels().stream()
-                .filter(m -> "2".equals(m.getCode()))
+                .filter(m -> "1".equals(m.getCode()))
                 .findFirst()
-                .orElseThrow(() -> new IllegalStateException("未配置 DeepSeek 模型(code=2)"));
+                .orElseThrow(() -> new IllegalStateException("未配置通义千问模型(code=1)"));
 
         OpenAiChatRequestParameters params = OpenAiChatRequestParameters.builder()
                 .temperature(config.getTemperature())
@@ -41,18 +42,21 @@ public class DeepSeekLLMServiceImpl implements LLMService {
                 .responseFormat(ResponseFormat.builder().type(ResponseFormatType.TEXT).build())
                 .build();
 
-        // DeepSeek 关闭思考（沿用你原配置）
-        Map<String, Object> customParameters = new HashMap<>();
-        Map<String, String> thinkingMap = new HashMap<>();
-        thinkingMap.put("type", "disabled");
-        customParameters.put("thinking", thinkingMap);
+        // 关闭深度思考（简单分类/结构化场景），避免 reasoning token 拉长等待
+        HashMap<String, Object> customParameters = new HashMap<>();
+        if (Boolean.TRUE.equals(config.getDisableThinking())) {
+            HashMap<String, String> thinkingMap = new HashMap<>();
+            thinkingMap.put("type", "disabled");
+            customParameters.put("thinking", thinkingMap);
+        }
 
         this.chatModel = OpenAiChatModel.builder()
                 .apiKey(config.getApiKey())
                 .baseUrl(config.getBaseUrl())
                 .modelName(config.getModelName())
-                .customParameters(customParameters)
                 .defaultRequestParameters(params)
+                .supportedCapabilities(Set.of(Capability.RESPONSE_FORMAT_JSON_SCHEMA))
+                .customParameters(customParameters)
                 .logRequests(true)
                 .logResponses(true)
                 .build();
@@ -62,6 +66,7 @@ public class DeepSeekLLMServiceImpl implements LLMService {
                 .baseUrl(config.getBaseUrl())
                 .modelName(config.getModelName())
                 .defaultRequestParameters(params)
+                .customParameters(customParameters)
                 .logRequests(true)
                 .logResponses(true)
                 .build();

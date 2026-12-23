@@ -7,7 +7,6 @@ import org.spring.boot.admin.ai.code.entity.LostRegisterEntity;
 import org.spring.boot.admin.ai.code.service.LostRegisterService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.ObjectUtils;
 
 @Service
 @Transactional(rollbackFor = Exception.class)
@@ -20,17 +19,18 @@ public class LostRegisterServiceImpl implements LostRegisterService {
     }
 
     /**
-     * 保存
+     * 保存失物登记记录
      */
+    @Override
     public void add(LostRegisterEntity lostRegister) throws Exception {
         lostRegisterDao.add(lostRegister);
     }
 
     /**
-     * 按关键字查询
+     * 拉取全部失物记录
      */
     @Override
-    public List<LostRegisterEntity> search(String keyword) throws Exception{
-        return lostRegisterDao.searchByKeyword(ObjectUtils.isEmpty(keyword) ? null : keyword.trim());
+    public List<LostRegisterEntity> listAll() throws Exception {
+        return lostRegisterDao.listAll();
     }
 }

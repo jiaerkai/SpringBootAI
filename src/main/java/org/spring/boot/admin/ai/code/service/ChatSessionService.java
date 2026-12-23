@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.spring.boot.admin.ai.code.entity.ChatSessionEntity;
 
-public interface ChatSessionSerivice {
+public interface ChatSessionService {
 
     /** 添加会话 */
     public void addSession(ChatSessionEntity chatSession) throws Exception;

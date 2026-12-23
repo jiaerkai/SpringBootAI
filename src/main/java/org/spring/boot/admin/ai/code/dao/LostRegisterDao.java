@@ -3,7 +3,6 @@ package org.spring.boot.admin.ai.code.dao;
 import java.util.List;
 
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
 import org.spring.boot.admin.ai.code.entity.LostRegisterEntity;
 
 /**
@@ -15,13 +14,13 @@ import org.spring.boot.admin.ai.code.entity.LostRegisterEntity;
 public interface LostRegisterDao {
 
     /**
-     * 保存
+     * 保存失物登记记录
      */
     public void add(LostRegisterEntity lostRegister) throws Exception;
 
     /**
-     * 按关键字模糊查询失物记录（姓名/电话/物品名/特征）
+     * 拉取全部失物记录（应用启动时重建向量索引）
      */
-    public List<LostRegisterEntity> searchByKeyword(@Param("keyword") String keyword) throws Exception;
+    public List<LostRegisterEntity> listAll() throws Exception;
 
 }

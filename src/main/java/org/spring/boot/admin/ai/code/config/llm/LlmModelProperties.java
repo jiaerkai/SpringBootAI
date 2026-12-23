@@ -1,4 +1,4 @@
-package org.spring.boot.admin.ai.code.config.ai;
+package org.spring.boot.admin.ai.code.config.llm;
 
 import java.util.ArrayList;
 import java.util.List;
