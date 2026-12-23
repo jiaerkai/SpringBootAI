@@ -1,4 +1,4 @@
-package org.spring.boot.admin.ai.code.config.factory.service;
+package org.spring.boot.admin.ai.code.config.llm;
 
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.StreamingChatModel;
@@ -9,7 +9,7 @@ import dev.langchain4j.model.chat.StreamingChatModel;
  *
  * 作者：贾二凯
  */
-public interface LLMService {
+public interface LlmService {
 
     /**
      * 模型编码（与前端传的 model 对应）

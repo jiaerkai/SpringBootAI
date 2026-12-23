@@ -1,4 +1,4 @@
-package org.spring.boot.admin.ai.code.api;
+package org.spring.boot.admin.ai.code.controller;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -7,12 +7,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import org.spring.boot.admin.ai.code.config.factory.LLMFactory;
+import org.spring.boot.admin.ai.code.config.llm.LlmFactory;
 import org.spring.boot.admin.ai.code.entity.ChatMemoryEntity;
 import org.spring.boot.admin.ai.code.entity.ChatSessionEntity;
 import org.spring.boot.admin.ai.code.service.AIChatService;
 import org.spring.boot.admin.ai.code.service.ChatMemoryService;
-import org.spring.boot.admin.ai.code.service.ChatSessionSerivice;
+import org.spring.boot.admin.ai.code.service.ChatSessionService;
 import org.spring.boot.admin.ai.code.utils.ResponseResult;
 import org.springframework.http.MediaType;
 import org.springframework.util.ObjectUtils;
@@ -31,13 +31,13 @@ import reactor.core.publisher.Flux;
 @RequestMapping("/ai")
 public class AIController {
 	
-    private final ChatSessionSerivice chatSessionSerivice;
+    private final ChatSessionService chatSessionService;
     private final ChatMemoryService chatMemoryService;
     private final AIChatService aiChatService;
-    private final LLMFactory llmFactory;
+    private final LlmFactory llmFactory;
     
-	public AIController(ChatSessionSerivice chatSessionSerivice,ChatMemoryService chatMemoryService,AIChatService aiChatService,LLMFactory llmFactory) {
-		this.chatSessionSerivice=chatSessionSerivice;
+	public AIController(ChatSessionService chatSessionService,ChatMemoryService chatMemoryService,AIChatService aiChatService,LlmFactory llmFactory) {
+		this.chatSessionService=chatSessionService;
 		this.chatMemoryService=chatMemoryService;
 		this.aiChatService=aiChatService;
 		this.llmFactory=llmFactory;
@@ -78,7 +78,7 @@ public class AIController {
             chatSession.setUsername(username);
             chatSession.setModelCode(modelCode);
             chatSession.setDate(LocalDateTime.now());
-            chatSessionSerivice.addSession(chatSession);
+            chatSessionService.addSession(chatSession);
             return ResponseResult.SUCCESS("保存会话成功").setData(chatSession);
         } catch (Exception e) {
             log.error("保存会话失败", e);
@@ -96,8 +96,8 @@ public class AIController {
             Integer id = jsonObject.getInteger("id");
             ChatSessionEntity session = new ChatSessionEntity();
             session.setId(id);
-            ChatSessionEntity chatSessionEntity = chatSessionSerivice.getSessionById(session);
-            chatSessionSerivice.deleteSession(chatSessionEntity);
+            ChatSessionEntity chatSessionEntity = chatSessionService.getSessionById(session);
+            chatSessionService.deleteSession(chatSessionEntity);
             return ResponseResult.SUCCESS("删除会话成功");
         } catch (Exception e) {
             log.error("删除会话失败", e);
@@ -116,7 +116,7 @@ public class AIController {
 
             ChatSessionEntity query = new ChatSessionEntity();
             query.setUsername(username);
-            List<ChatSessionEntity> list = chatSessionSerivice.getSession(query);
+            List<ChatSessionEntity> list = chatSessionService.getSession(query);
             for (ChatSessionEntity item : list) {
                 if (ObjectUtils.isEmpty(item.getLabel())) {
                     item.setLabel("新会话");
@@ -142,7 +142,7 @@ public class AIController {
             ChatSessionEntity sessionQuery = new ChatSessionEntity();
             sessionQuery.setId(sessionid);
             sessionQuery.setUsername(username);
-            ChatSessionEntity chatSessionEntity = chatSessionSerivice.getSessionById(sessionQuery);
+            ChatSessionEntity chatSessionEntity = chatSessionService.getSessionById(sessionQuery);
 
             // 会话不存在或不属于当前用户，直接拒绝，避免越权读取他人历史
             if (chatSessionEntity == null) {
