@@ -1,6 +1,19 @@
 # SpringBoot AI agent开发 + 管理后台 工程说明
-# 开源不易，喜欢的话可以star
+
+<span style="color:red;">
+开源不易，喜欢的话可以star，
+目前只开源了agnet服务端，业务服务端和前端未开源，后期会陆续开源，请持续关注。
+</span>
+
 # 微信/QQ:136761323
+# 项目简图
+<img src="src/main/resources/docs/images/1.png" width="600"/>
+<img src="src/main/resources/docs/images/2.png" width="600"/>
+<img src="src/main/resources/docs/images/3.png" width="600"/>
+<img src="src/main/resources/docs/images/4.png" width="600"/>
+<img src="src/main/resources/docs/images/5.png" width="600"/>
+<img src="src/main/resources/docs/images/6.png" width="600"/>
+
 ## 一、项目简介
 
 本工程为前后端分离的双后端架构，由一个 AI 对话服务端、一个后台管理服务端和一个 Vue3 前端组成，围绕 “**应用智能化 + 多模型接入 + 动态模型调度**” 构建：
