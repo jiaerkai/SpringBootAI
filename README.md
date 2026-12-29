@@ -7,12 +7,12 @@
 
 # 微信/QQ:136761323
 # 项目简图
-<img src="src/main/resources/docs/images/1.png" width="600"/>
-<img src="src/main/resources/docs/images/2.png" width="600"/>
-<img src="src/main/resources/docs/images/3.png" width="600"/>
-<img src="src/main/resources/docs/images/4.png" width="600"/>
-<img src="src/main/resources/docs/images/5.png" width="600"/>
-<img src="src/main/resources/docs/images/6.png" width="600"/>
+![图1](docs/images/1.png)
+![图1](docs/images/2.png)
+![图1](docs/images/3.png)
+![图1](docs/images/4.png)
+![图1](docs/images/5.png)
+![图1](docs/images/6.png)
 
 ## 一、项目简介
 
